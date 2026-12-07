@@ -1,0 +1,20 @@
+# Local Visual Studio cache: per-machine indexes and settings that never enter the repository.
+.vs/
+
+# Temporary files for steps and changes: stage worktrees, review-and-fix responses, and application screenshots and logs.
+/Temp/
+
+# Personal Claude Code configuration in this project, such as permissions approved with "Don't ask again". The shared .claude/settings.json with hard project rules is tracked.
+.claude/settings.local.json
+
+# Project material that is neither code nor bases, such as notes, documents, designs, data, and Director references. Organized by the Director and kept out of git because it is personal, may contain private data, and is often large. Only its Index.md is tracked so each clone gets the folder and knows what it is for.
+/Files/*
+!/Files/Index.md
+
+# Bases and step/change history are not ignored: in the repository, every change stays in git history and is approved with git, whereas outside git an AI could change them unnoticed.
+# To share code without them, do not make this repository public because its history keeps all versions. Copy each clean version to a separate public repository using Agentic Work's Programs/Share/Copy.mjs, which leaves out bases, history, and other workflow files.
+# /Bases/
+# /History/
+
+# Screenshots from steps, changes, and design explorations, saved as JPEG: useful during review, outdated by the next change, and hard to remove once committed to git. Kept only on this computer, where summaries and comparison pages still display them.
+/History/**/*.jpg

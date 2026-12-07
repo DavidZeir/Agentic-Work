@@ -1,0 +1,205 @@
+@layer base, variables, semantica, utilidad, semantica_local, utilidad_local, excepciones; /* Orden de las capas de USE para todos los diagramas de Procesos. */
+
+@layer base {
+
+	:root { /* Base: deja que el navegador use sus colores claros u oscuros según el sistema del Director. */
+		color-scheme: light dark;
+	}
+
+	body { /* Base: fondo y texto del sistema, que cambian solos entre el modo claro y el oscuro. */
+		margin: 0;
+		background: Canvas;
+		color: CanvasText;
+		font-family: system-ui, 'Segoe UI', sans-serif;
+	}
+
+}
+
+@layer variables {
+
+	:root { /* Variables globales de color para los diagramas en modo claro, promovidas porque las comparten las cinco páginas de Procesos. */
+		--color-texto: #2C2C2A;
+		--color-texto-secundario: #5F5E5A;
+		--color-linea: #888780;
+		--color-neutro-fondo: #F1EFE8;
+		--color-neutro-borde: #B4B2A9;
+		--color-morado-fondo: #EEEDFE;
+		--color-morado-borde: #534AB7;
+		--color-morado-titulo: #3C3489;
+		--color-morado-secundario: #534AB7;
+		--color-verde-fondo: #E1F5EE;
+		--color-verde-borde: #0F6E56;
+		--color-verde-titulo: #085041;
+		--color-verde-secundario: #0F6E56;
+		--color-coral-fondo: #FAECE7;
+		--color-coral-borde: #993C1D;
+		--color-coral-titulo: #712B13;
+		--color-coral-secundario: #993C1D;
+		--color-ambar-fondo: #FAEEDA;
+		--color-ambar-borde: #BA7517;
+		--color-ambar-texto: #633806;
+
+		@media (prefers-color-scheme: dark) { /* Modo oscuro: fondos oscuros con bordes y textos claros de la misma familia de color, para que todo se siga leyendo. */
+			--color-texto: #F1EFE8;
+			--color-texto-secundario: #B4B2A9;
+			--color-linea: #888780;
+			--color-neutro-fondo: #2C2C2A;
+			--color-neutro-borde: #5F5E5A;
+			--color-morado-fondo: #3C3489;
+			--color-morado-borde: #AFA9EC;
+			--color-morado-titulo: #EEEDFE;
+			--color-morado-secundario: #CECBF6;
+			--color-verde-fondo: #085041;
+			--color-verde-borde: #5DCAA5;
+			--color-verde-titulo: #E1F5EE;
+			--color-verde-secundario: #9FE1CB;
+			--color-coral-fondo: #712B13;
+			--color-coral-borde: #F0997B;
+			--color-coral-titulo: #FAECE7;
+			--color-coral-secundario: #F5C4B3;
+			--color-ambar-fondo: #633806;
+			--color-ambar-borde: #EF9F27;
+			--color-ambar-texto: #FAEEDA;
+		}
+	}
+
+}
+
+@layer semantica {
+
+	main { /* Contenedor principal compartido por todas las páginas de diagramas: centra el contenido y fija el interlineado, por eso va en semántica global. */
+		max-width: 980px;
+		margin-inline: auto;
+		padding: 24px 16px 48px;
+		line-height: 1.6;
+	}
+
+	h1 { /* Título de cada página de diagramas, más liviano que el del navegador para que no compita con los dibujos; es global porque lo comparten las cinco páginas. */
+		font-size: 22px;
+		font-weight: 500;
+	}
+
+	h2 { /* Título de cada sección o diagrama, más chico que el de la página y con aire arriba; es global porque lo comparten las cinco páginas. */
+		margin-block: 32px 8px;
+		font-size: 18px;
+		font-weight: 500;
+	}
+
+	.diagrama { /* Cada diagrama SVG ocupa todo el ancho disponible y conserva su proporción; va en semántica global por ser común a las cinco páginas. */
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.caja { /* Base de todas las cajas de los diagramas: solo fija el borde fino, y va en semántica global porque la usan los cinco archivos. */
+		stroke-width: 0.5;
+	}
+
+	.caja-director { /* Variante S+ de caja para lo que hace el Director en los diagramas de flujo; es global porque la comparten los cuatro flujos. */
+		fill: var(--color-morado-fondo);
+		stroke: var(--color-morado-borde);
+	}
+
+	.caja-misma-empresa { /* Variante S+ de caja para las IAs de la misma empresa del Líder; es global porque la comparten los cuatro flujos. */
+		fill: var(--color-verde-fondo);
+		stroke: var(--color-verde-borde);
+	}
+
+	.caja-otra-empresa { /* Variante S+ de caja para los revisores externos; es global porque la comparten varios diagramas de flujo. */
+		fill: var(--color-coral-fondo);
+		stroke: var(--color-coral-borde);
+	}
+
+	.caja-neutra { /* Variante S+ de caja para programas sin IA y franjas de fase; es global porque la comparten los cuatro flujos. */
+		fill: var(--color-neutro-fondo);
+		stroke: var(--color-neutro-borde);
+	}
+
+	.texto-titulo { /* Base de los títulos dentro de las cajas; es global porque tamaño y peso se comparten en los cinco archivos. */
+		fill: var(--color-texto);
+		font-size: 14px;
+		font-weight: 500;
+	}
+
+	.texto-titulo-director { /* Variante S+ de título sobre las cajas del Director; es global porque la comparten los cuatro flujos. */
+		fill: var(--color-morado-titulo);
+	}
+
+	.texto-titulo-misma-empresa { /* Variante S+ de título sobre las cajas de la misma empresa; es global porque la comparten los cuatro flujos. */
+		fill: var(--color-verde-titulo);
+	}
+
+	.texto-titulo-otra-empresa { /* Variante S+ de título sobre las cajas de la otra empresa; es global porque la comparten varios flujos. */
+		fill: var(--color-coral-titulo);
+	}
+
+	.texto-secundario { /* Base del texto pequeño de subtítulos, mensajes, franjas, notas y leyendas; es global porque la comparten los cuatro flujos. */
+		fill: var(--color-texto-secundario);
+		font-size: 12px;
+	}
+
+	.texto-secundario-director { /* Variante S+ de subtítulo sobre las cajas del Director; es global porque la comparten los cuatro flujos. */
+		fill: var(--color-morado-secundario);
+	}
+
+	.texto-secundario-misma-empresa { /* Variante S+ de subtítulo sobre las cajas de la misma empresa; es global porque la comparten los cuatro flujos. */
+		fill: var(--color-verde-secundario);
+	}
+
+	.texto-secundario-otra-empresa { /* Variante S+ de subtítulo sobre las cajas de la otra empresa; es global porque la comparten varios flujos. */
+		fill: var(--color-coral-secundario);
+	}
+
+	.linea-de-vida { /* Línea vertical punteada de cada actor en los diagramas de secuencia; es global porque la comparten los cuatro flujos. */
+		fill: none;
+		stroke: var(--color-linea);
+		stroke-width: 0.5;
+		stroke-dasharray: 3 3;
+	}
+
+	.secuencia-desplazable { /* En pantallas estrechas se recorre solo el dibujo y el resto del documento conserva el ancho de lectura. */
+		overflow-x: auto;
+
+		& .diagrama { /* Conserva un tamaño de letra legible y permite seguir las flechas entre los actores con el teclado o el dedo. */
+			min-width: 650px;
+		}
+	}
+
+	.flecha { /* Base de las flechas de los diagramas; es global porque define grosor y trazo en los cinco archivos. */
+		fill: none;
+		stroke: var(--color-texto-secundario);
+		stroke-width: 1.2;
+	}
+
+	.flecha-respuesta { /* Variante S+ de flecha punteada para las respuestas entre actores; es global porque la comparten los cuatro flujos. */
+		stroke-dasharray: 4 3;
+	}
+
+	.cabeza-flecha { /* Punta abierta de las flechas; es global porque la comparten los cinco archivos. */
+		fill: none;
+		stroke: var(--color-texto-secundario);
+		stroke-width: 1.5;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.marco-ciclo { /* Recuadro punteado de ciclos o bloques condicionales; es global porque lo comparten los cuatro flujos. */
+		fill: none;
+		stroke: var(--color-linea);
+		stroke-width: 0.5;
+		stroke-dasharray: 6 4;
+	}
+
+	.bola-preferencia { /* Círculo numerado que señala una preferencia del Director; es global porque lo comparten Realizar Paso y Realizar Cambio. */
+		fill: var(--color-ambar-fondo);
+		stroke: var(--color-ambar-borde);
+		stroke-width: 1;
+	}
+
+	.texto-preferencia { /* Número dentro de la bola de preferencia; es global porque lo comparten Realizar Paso y Realizar Cambio. */
+		fill: var(--color-ambar-texto);
+		font-size: 11px;
+		font-weight: 600;
+	}
+
+}

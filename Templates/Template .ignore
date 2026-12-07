@@ -1,0 +1,3 @@
+# Claude and Codex searches skip step and change history, because it is not the source of truth, and Files, which no AI reads on its own. Git does not use this file.
+/History/
+/Files/

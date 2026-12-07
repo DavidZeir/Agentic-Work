@@ -1,0 +1,12 @@
+# The Director's inbox: unsorted .txt notes managed directly outside git (Processes/Include Idea.md, "New Ideas").
+*.txt
+
+# Local Visual Studio cache: per-machine indexes and settings that never enter the repository.
+.vs/
+
+# Files kept out of git: only Index.md from Local/ is tracked. Personal files are copied manually to each computer, as explained in Configuration.md, and machine-generated files are not tracked.
+/Local/*
+!/Local/Index.md
+
+# Temporary files created by skills running here, such as reviewer responses in review-and-fix, deleted on completion and never tracked in git.
+/Temp/

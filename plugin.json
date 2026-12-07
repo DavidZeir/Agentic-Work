@@ -1,0 +1,12 @@
+{
+	"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+	"name": "agentic-work",
+	"version": "1.3.0",
+	"description": "Open method to direct projects and businesses with AI agents using plain text files you own, deterministic checks, and independent review.",
+	"author": {
+		"name": "DavidZeir"
+	},
+	"homepage": "https://github.com/DavidZeir/Agentic-Work",
+	"repository": "https://github.com/DavidZeir/Agentic-Work",
+	"license": "AGPL-3.0"
+}

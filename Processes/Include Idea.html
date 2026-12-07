@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"> <!-- View for the Director only, drawn from skills/include-idea/SKILL.md and Include Idea.md: AIs do not read this file except to redraw it when those change. -->
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Include Idea</title>
+	<link rel="stylesheet" href="Diagrams.css">
+</head>
+<body>
+	<main class="flujo">
+		<h1>Include Idea</h1>
+		<p>Each column is an actor and time flows downward. Solid arrows are requests and dashed arrows are replies. Dashed boxes are loops that repeat until their condition is met, or blocks that only run when needed.</p>
+		<p>This diagram is drawn from skills/include-idea/SKILL.md and Include Idea.md: if there are operational differences, the skill takes precedence; for everything else, the explanation does.</p>
+		<section>
+			<h2>How each idea enters Bases</h2>
+			<svg class="diagrama" viewBox="0 0 940 1412" role="img" aria-labelledby="titulo-idea descripcion-idea"> <!-- Sequence diagram with three actors in columns: how each idea enters Bases. -->
+				<title id="titulo-idea">Who talks to whom when including an idea</title>
+				<desc id="descripcion-idea">Design: the Director designs in their head. Each idea enters with /include-idea: the Leader analyzes it, and the Director specifies whether it goes into Proposed Ideas, Approved Ideas, Discarded Ideas, or Pending Tasks (only thoroughly discussed rejections are recorded, omitting minor ideas, quick rejections, and alternatives proposed only by AI or mentioned in passing). If it is an approved idea, a reference stays in the owner document until it is scheduled as a Step or carried out, unless it is already done or writing it is all it asks: then it goes straight into its owner document. Proposed ideas, approved ideas, and one-off tasks carry priority, and recurring tasks go under Periodic. Audit Bases: the Principal Reviewer, usually the AI from the other company, reads cold with /audit-bases, and the Director resolves each point with it, which that same session includes via /include-idea. Audit work vs. Bases: with /audit-work-vs-bases the Leader compares the project's output against Bases, fixes only unambiguous mechanical errors, and the Director decides each difference, first with /include-idea and, if the work output needs fixing, afterward with /do-change.</desc>
+				<defs>
+					<marker id="cabeza-idea" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="cabeza-flecha" d="M2 1L8 5L2 9"/></marker>
+				</defs>
+				<path class="linea-de-vida" d="M95 72V88M95 110V126M95 174V192M95 214V608M95 656V704M95 726V1032M95 1054V1360"/> <!-- Each lifeline is split at bands and boxes so no line crosses through them. -->
+				<path class="linea-de-vida" d="M245 72V88M245 110V192M245 214V260M245 308V514M245 562V704M245 726V1032M245 1054V1100M245 1148V1278M245 1326V1360"/>
+				<path class="linea-de-vida" d="M845 72V88M845 110V192M845 214V704M845 726V772M845 820V950M845 998V1032M845 1054V1360"/>
+				<rect class="caja caja-director" x="27" y="20" width="136" height="52" rx="8"/>
+				<text class="texto-titulo texto-titulo-director" x="95" y="38" text-anchor="middle" dominant-baseline="central">Director</text>
+				<text class="texto-secundario texto-secundario-director" x="95" y="56" text-anchor="middle" dominant-baseline="central">Decides</text>
+				<rect class="caja caja-misma-empresa" x="177" y="20" width="136" height="52" rx="8"/>
+				<text class="texto-titulo texto-titulo-misma-empresa" x="245" y="38" text-anchor="middle" dominant-baseline="central">Leader</text>
+				<text class="texto-secundario texto-secundario-misma-empresa" x="245" y="56" text-anchor="middle" dominant-baseline="central">Main thread</text>
+				<rect class="caja caja-otra-empresa" x="777" y="20" width="136" height="52" rx="8"/>
+				<text class="texto-titulo texto-titulo-otra-empresa" x="845" y="38" text-anchor="middle" dominant-baseline="central">Principal Reviewer</text>
+				<text class="texto-secundario texto-secundario-otra-empresa" x="845" y="56" text-anchor="middle" dominant-baseline="central">Other company</text>
+				<rect class="caja caja-neutra" x="20" y="88" width="900" height="22" rx="4"/> <!-- Point 1: design starts in the Director's head, without AI. -->
+				<text class="texto-secundario" x="32" y="99" dominant-baseline="central">Design</text>
+				<rect class="caja caja-director" x="20" y="126" width="150" height="48" rx="6"/>
+				<text class="texto-titulo texto-titulo-director" x="95" y="142" text-anchor="middle" dominant-baseline="central">Designs</text>
+				<text class="texto-secundario texto-secundario-director" x="95" y="159" text-anchor="middle" dominant-baseline="central">in their head, no AI</text>
+				<rect class="caja caja-neutra" x="20" y="192" width="900" height="22" rx="4"/> <!-- Points 2 and 4: each idea enters via /include-idea, which reads, analyzes, and asks before writing. -->
+				<text class="texto-secundario" x="32" y="203" dominant-baseline="central">Include each idea, with /include-idea, one at a time</text>
+				<text class="texto-secundario" x="170" y="238" text-anchor="middle">New idea</text>
+				<line class="flecha" x1="99" y1="246" x2="241" y2="246" marker-end="url(#cabeza-idea)"/>
+				<rect class="caja caja-misma-empresa" x="173.5" y="260" width="143" height="48" rx="6"/>
+				<text class="texto-titulo texto-titulo-misma-empresa" x="245" y="276" text-anchor="middle" dominant-baseline="central">Reads and analyzes</text>
+				<text class="texto-secundario texto-secundario-misma-empresa" x="245" y="293" text-anchor="middle" dominant-baseline="central">conflicts and gaps</text>
+				<text class="texto-secundario" x="170" y="332" text-anchor="middle">Proposal</text>
+				<line class="flecha flecha-respuesta" x1="241" y1="340" x2="99" y2="340" marker-end="url(#cabeza-idea)"/>
+				<rect class="marco-ciclo" x="20" y="352" width="300" height="116" rx="6"/> <!-- Refinement loop: the Director and Leader refine the idea until the Director decides or saves it for later. -->
+				<text class="texto-secundario" x="170" y="370" text-anchor="middle">Proposed, approved, discarded, or task</text>
+				<text class="texto-secundario" x="170" y="386" text-anchor="middle">With priority unless discarded or periodic</text>
+				<text class="texto-secundario" x="170" y="416" text-anchor="middle">Answers</text>
+				<line class="flecha" x1="99" y1="424" x2="241" y2="424" marker-end="url(#cabeza-idea)"/>
+				<text class="texto-secundario" x="170" y="446" text-anchor="middle">Adjustments</text>
+				<line class="flecha flecha-respuesta" x1="241" y1="454" x2="99" y2="454" marker-end="url(#cabeza-idea)"/>
+				<text class="texto-secundario" x="170" y="492" text-anchor="middle">Director's decision</text>
+				<line class="flecha" x1="99" y1="500" x2="241" y2="500" marker-end="url(#cabeza-idea)"/>
+				<rect class="caja caja-misma-empresa" x="115" y="514" width="260" height="48" rx="6"/> <!-- Only thoroughly discussed rejections are recorded (not minor ideas, quick rejections, or AI-only alternatives). -->
+				<text class="texto-titulo texto-titulo-misma-empresa" x="245" y="530" text-anchor="middle" dominant-baseline="central">Writes to the .md files</text>
+				<text class="texto-secundario texto-secundario-misma-empresa" x="245" y="547" text-anchor="middle" dominant-baseline="central">if discarded, only thoroughly discussed ones</text>
+				<text class="texto-secundario" x="170" y="586" text-anchor="middle">Summary</text>
+				<line class="flecha flecha-respuesta" x1="241" y1="594" x2="99" y2="594" marker-end="url(#cabeza-idea)"/>
+				<rect class="caja caja-director" x="51.5" y="608" width="87" height="48" rx="6"/>
+				<text class="texto-titulo texto-titulo-director" x="95" y="624" text-anchor="middle" dominant-baseline="central">Reviews</text>
+				<text class="texto-secundario texto-secundario-director" x="95" y="641" text-anchor="middle" dominant-baseline="central">and stages</text>
+				<text class="texto-secundario" x="170" y="680" text-anchor="middle">"Push the changes"</text>
+				<line class="flecha" x1="99" y1="688" x2="241" y2="688" marker-end="url(#cabeza-idea)"/>
+				<rect class="caja caja-neutra" x="20" y="704" width="900" height="22" rx="4"/> <!-- Point 3: the Principal Reviewer reads cold with /audit-bases in its own app. -->
+				<text class="texto-secundario" x="32" y="715" dominant-baseline="central">Audit Bases, with /audit-bases</text>
+				<text class="texto-secundario" x="170" y="750" text-anchor="middle">/audit-bases</text>
+				<line class="flecha" x1="99" y1="758" x2="841" y2="758" marker-end="url(#cabeza-idea)"/>
+				<rect class="caja caja-otra-empresa" x="773.5" y="772" width="143" height="48" rx="6"/>
+				<text class="texto-titulo texto-titulo-otra-empresa" x="845" y="788" text-anchor="middle" dominant-baseline="central">Reads cold</text>
+				<text class="texto-secundario texto-secundario-otra-empresa" x="845" y="805" text-anchor="middle" dominant-baseline="central">from .md files only</text>
+				<text class="texto-secundario" x="770" y="844" text-anchor="middle">Issues, questions</text>
+				<line class="flecha flecha-respuesta" x1="841" y1="852" x2="99" y2="852" marker-end="url(#cabeza-idea)"/>
+				<rect class="marco-ciclo" x="20" y="864" width="900" height="150" rx="6"/> <!-- The Director resolves each point with the Principal Reviewer in the same session, which includes what the Director decides via /include-idea. No automatic flow. -->
+				<text class="texto-secundario" x="470" y="882" text-anchor="middle">Each point,</text>
+				<text class="texto-secundario" x="470" y="898" text-anchor="middle">one by one</text>
+				<text class="texto-secundario" x="170" y="928" text-anchor="middle">What to include</text>
+				<line class="flecha" x1="99" y1="936" x2="841" y2="936" marker-end="url(#cabeza-idea)"/>
+				<rect class="caja caja-otra-empresa" x="773.5" y="950" width="143" height="48" rx="6"/>
+				<text class="texto-titulo texto-titulo-otra-empresa" x="845" y="966" text-anchor="middle" dominant-baseline="central">/include-idea</text>
+				<text class="texto-secundario texto-secundario-otra-empresa" x="845" y="983" text-anchor="middle" dominant-baseline="central">same as above</text>
+				<rect class="caja caja-neutra" x="20" y="1032" width="900" height="22" rx="4"/> <!-- Point 5: once work exists, before a major Step, after many Changes, or when resuming an idle project. What follows shows how it works in software. -->
+				<text class="texto-secundario" x="32" y="1043" dominant-baseline="central">Audit work against Bases, with /audit-work-vs-bases</text>
+				<text class="texto-secundario" x="170" y="1078" text-anchor="middle">Audit the work</text>
+				<line class="flecha" x1="99" y1="1086" x2="241" y2="1086" marker-end="url(#cabeza-idea)"/>
+				<rect class="caja caja-misma-empresa" x="152" y="1100" width="186" height="48" rx="6"/>
+				<text class="texto-titulo texto-titulo-misma-empresa" x="245" y="1116" text-anchor="middle" dominant-baseline="central">Compares</text>
+				<text class="texto-secundario texto-secundario-misma-empresa" x="245" y="1133" text-anchor="middle" dominant-baseline="central">work and Bases</text>
+				<text class="texto-secundario" x="170" y="1172" text-anchor="middle">Differences</text>
+				<line class="flecha flecha-respuesta" x1="241" y1="1180" x2="99" y2="1180" marker-end="url(#cabeza-idea)"/>
+				<rect class="marco-ciclo" x="20" y="1192" width="322.5" height="150" rx="6"/> <!-- Each difference is decided by the Director: first with /include-idea and, if code needs fixing, afterward with /do-change. -->
+				<text class="texto-secundario" x="170" y="1210" text-anchor="middle">Each difference,</text>
+				<text class="texto-secundario" x="170" y="1226" text-anchor="middle">one by one</text>
+				<text class="texto-secundario" x="170" y="1256" text-anchor="middle">What to fix</text>
+				<line class="flecha" x1="99" y1="1264" x2="241" y2="1264" marker-end="url(#cabeza-idea)"/>
+				<rect class="caja caja-misma-empresa" x="149.5" y="1278" width="191" height="48" rx="6"/>
+				<text class="texto-titulo texto-titulo-misma-empresa" x="245" y="1294" text-anchor="middle" dominant-baseline="central">/include-idea</text>
+				<text class="texto-secundario texto-secundario-misma-empresa" x="245" y="1311" text-anchor="middle" dominant-baseline="central">and then /do-change</text>
+				<rect class="caja caja-director" x="275" y="1376" width="12" height="12" rx="2"/> <!-- Color legend for the actors in this diagram. -->
+				<text class="texto-secundario" x="293" y="1382" dominant-baseline="central">Director</text>
+				<rect class="caja caja-misma-empresa" x="360" y="1376" width="12" height="12" rx="2"/>
+				<text class="texto-secundario" x="378" y="1382" dominant-baseline="central">Leader's company</text>
+				<rect class="caja caja-otra-empresa" x="553" y="1376" width="12" height="12" rx="2"/>
+				<text class="texto-secundario" x="571" y="1382" dominant-baseline="central">Other company</text>
+			</svg>
+		</section>
+	</main>
+</body>
+</html>

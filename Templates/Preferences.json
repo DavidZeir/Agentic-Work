@@ -1,0 +1,40 @@
+{
+	"Models": {
+		"Claude": {
+			"Leader": { "Model": "opus", "Reasoning": "high" },
+			"Implementer": { "Model": "opus", "Reasoning": "high" },
+			"StageReviewer": { "Program": "Claude", "Model": "opus", "Reasoning": "high" },
+			"PrincipalReviewer": { "Program": "Claude", "Model": "opus", "Reasoning": "high" }
+		},
+		"Codex": {
+			"Leader": { "Model": "sol", "Reasoning": "high" },
+			"Implementer": { "Model": "sol", "Reasoning": "high" },
+			"StageReviewer": { "Program": "Codex", "Model": "sol", "Reasoning": "high" },
+			"PrincipalReviewer": { "Program": "Codex", "Model": "sol", "Reasoning": "high" }
+		},
+		"Antigravity": {
+			"Leader": { "Model": "neon", "Reasoning": "high" },
+			"Implementer": { "Model": "neon", "Reasoning": "high" },
+			"StageReviewer": { "Program": "Antigravity", "Model": "neon", "Reasoning": "high" },
+			"PrincipalReviewer": { "Program": "Antigravity", "Model": "neon", "Reasoning": "high" }
+		}
+	},
+	"Stops": {
+		"ReviewTests": false,
+		"ApprovePlan": true,
+		"ReviewEachStage": false,
+		"ApproveBeforePush": true
+	},
+	"MaxRounds": {
+		"PlanReviewer": 3,
+		"TestReviewer": 5,
+		"StageReviewer": 3,
+		"GateReviewer": 3,
+		"FinalReviewer": 5,
+		"ReviewAndFix": 5
+	},
+	"TwinTests": true,
+	"LinesForOwnStage": 300,
+	"SuggestDesignMcp": true,
+	"DirectorKnowledge": []
+}

@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en"> <!-- View for the Director only, drawn by hand from the skills: AIs read the skills, not this file, except to update it when a connection changes. -->
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Skills Map</title>
+	<link rel="stylesheet" href="Diagrams.css">
+	<style>
+		@layer semantica_local {
+
+			.mapa { /* Exclusive styles for the skills map (custom boxes, colored arrows, and tables); placed in local semantics because they only exist on this page and reuse the global palette from Diagrams.css. */
+				--mapa-bases-borde: var(--color-ambar-borde);
+				--mapa-bases-secundario: #854F0B;
+
+				@media (prefers-color-scheme: dark) { /* Local dark mode for the lighter border and subtitle tone of Bases boxes. */
+					--mapa-bases-borde: #FAC775;
+					--mapa-bases-secundario: #FAC775;
+				}
+
+				& .caja-habilidad { /* Local variant for a skill that the Director can invoke. */
+					fill: var(--color-morado-fondo);
+					stroke: var(--color-morado-borde);
+				}
+
+				& .caja-archivo { /* Local variant for a shared instruction file that nobody invokes directly: it is only read and followed. */
+					fill: var(--color-neutro-fondo);
+					stroke: var(--color-neutro-borde);
+				}
+
+				& .caja-bases { /* Local variant for each project's Bases, which do not belong to Agentic Work: they are read and only change with Director approval. */
+					fill: var(--color-ambar-fondo);
+					stroke: var(--mapa-bases-borde);
+				}
+
+				& .texto-titulo-habilidad { /* Local title variant on purple boxes. */
+					fill: var(--color-morado-titulo);
+				}
+
+				& .texto-secundario-habilidad { /* Local subtitle on purple boxes. */
+					fill: var(--color-morado-secundario);
+					font-size: 12px;
+				}
+
+				& .texto-titulo-bases { /* Local title variant on Bases boxes. */
+					fill: var(--color-ambar-texto);
+				}
+
+				& .texto-secundario-bases { /* Local subtitle on Bases boxes. */
+					fill: var(--mapa-bases-secundario);
+					font-size: 12px;
+				}
+
+				& .texto-leyenda { /* Local legend text for each drawing on the map. */
+					fill: var(--color-texto-secundario);
+					font-size: 12px;
+				}
+
+				& .flecha { /* Primary color for map connections: overrides the global gray from local semantics. */
+					stroke: var(--color-verde-borde);
+				}
+
+				& .flecha-segunda { /* Local variant to distinguish arrows of the second skill in a drawing where arrows cross. */
+					stroke: var(--color-coral-borde);
+				}
+
+				& .cabeza-flecha { /* Open arrowhead that inherits the color of its own arrow on the map: overrides the global gray from local semantics. */
+					stroke: context-stroke;
+				}
+
+				& table { /* Local map tables: full width with borders only between rows. */
+					width: 100%;
+					border-collapse: collapse;
+				}
+
+				& th, & td { /* Local cells aligned to the top because several span multiple lines. */
+					padding: 8px 12px 8px 0;
+					border-bottom: 0.5px solid var(--color-neutro-borde);
+					text-align: left;
+					vertical-align: top;
+				}
+
+				& th { /* Local table header matching the font weight of box titles. */
+					font-weight: 500;
+				}
+
+				& code { /* Skill and preference names in monospace, slightly smaller than body text. */
+					font-size: 0.9em;
+				}
+
+			}
+
+		}
+	</style>
+</head>
+<body>
+	<main class="mapa">
+		<h1>Skills Map</h1>
+		<p>Who follows whom, what each skill uses from Bases, what it proposes to the Director, and what repeats along with its cap. Drawn by hand from the skills, which are authoritative: if they ever differ, the skills win.</p>
+		<p>No skill calls itself or loops back to an earlier one. The only skills that another skill follows within the same flow are <code>clean-tests</code>, which simply returns control, <code>use-css</code>, which the Implementer follows when a Stage touches HTML or CSS, and <code>include-idea</code>, which <code>do-change</code> follows before planning to check Bases (and which the shared files <code>Ideas Management.md</code>, <code>Steps Management.md</code>, and <code>Design Rounds.md</code> also refer to). No other shared instruction file refers to a skill. All skills are invoked only by the Director, except <code>include-idea</code>, <code>do-tweak</code>, <code>use-css</code>, and <code>use-computer</code>.</p>
+		<section>
+			<h2>Inventory by family (16 skills)</h2>
+			<table>
+				<thead>
+					<tr><th>Family</th><th>Skill</th><th>Invocation</th><th>What it does</th><th>Relation to others</th></tr>
+				</thead>
+				<tbody>
+					<tr><td>Setup</td><td><code>setup-project</code></td><td>Director only</td><td>Starts a new project, adds the workflow to an existing one, sets up a freshly cloned one, or updates templates and connectors.</td><td>Proposes <code>include-idea</code> if the purpose is still pending.</td></tr>
+					<tr><td>Setup</td><td><code>setup-subproject</code></td><td>Director only</td><td>Creates a subproject folder in <code>Bases</code> (and at the root if applicable), organizes existing material, or updates an existing subproject.</td><td>Standalone (uses <code>Decisions Management.md</code> and <code>Bases Management.md</code>).</td></tr>
+					<tr><td>Planning</td><td><code>include-idea</code></td><td>Director or AI</td><td>Evaluates and adds or removes ideas and tasks in <code>Bases</code> (checks conflicts, gaps, and cost/value).</td><td>Proposes <code>create-step</code> when it is ready to become a Step.</td></tr>
+					<tr><td>Planning</td><td><code>create-step</code></td><td>Director only</td><td>Turns approved ideas and one-off tasks into Steps with acceptance criteria, or fixes a pending Step.</td><td>If something is not approved yet, sends it to <code>include-idea</code>. Feeds <code>do-step</code>.</td></tr>
+					<tr><td>Execution</td><td><code>do-step</code></td><td>Director only</td><td>Executes a pending Step in Stages (Implementers, worktrees, twin tests, reviewers).</td><td>Follows <code>clean-tests</code> (and <code>use-css</code> if USE Scribe is present). Proposes <code>create-step</code>, <code>include-idea</code>, or <code>explore-brand</code>.</td></tr>
+					<tr><td>Execution</td><td><code>do-change</code></td><td>Director only</td><td>Medium change or bug fix outside Steps, in a single session with a short plan and a reviewer.</td><td>Follows <code>include-idea</code> on conflicts or questions, and <code>clean-tests</code> when closing. If it grows too large, proposes <code>create-step</code> and <code>do-step</code>.</td></tr>
+					<tr><td>Execution</td><td><code>do-tweak</code></td><td>Director or AI</td><td>Trivial tweak verifiable at a glance, with no plan or reviewer (also triggered implicitly in normal chat).</td><td>If it does not fit, proposes <code>do-change</code> or <code>include-idea</code>. At the end, reminds about <code>review-and-fix</code>.</td></tr>
+					<tr><td>Routine review</td><td><code>review-and-fix</code></td><td>Director only</td><td>Reviews specific or staged work (code, Bases, docs, skills) with the Principal Reviewer and fixes blockers in a loop (optional <code>fix: no</code>).</td><td>Proposes <code>do-change</code> for suggestions and <code>include-idea</code> if it detects conflicts in <code>Bases</code>.</td></tr>
+					<tr><td>Maintenance</td><td><code>clean-tests</code></td><td>Director only (and subroutine)</td><td>Deletes redundant tests, marks fixed bugs, and organizes remaining tests by class and topic.</td><td>Invoked by the Director across the whole project, or followed by <code>do-step</code> and <code>do-change</code> when closing.</td></tr>
+					<tr><td>Structural audit</td><td><code>audit-bases</code></td><td>Director only</td><td>Cold-audits all of <code>Bases</code> (logic, architecture, technologies). Fixes only obvious mechanical errors in a loop.</td><td>The Director's answers and decisions enter through <code>include-idea</code>.</td></tr>
+					<tr><td>Structural audit</td><td><code>audit-work-vs-bases</code></td><td>Director only</td><td>Compares all project Work against all of <code>Bases</code> (drift and leftovers). Fixes only obvious mechanical errors.</td><td>Each difference the Director decides goes to <code>include-idea</code> and, if Work needs fixing, to <code>do-change</code>.</td></tr>
+					<tr><td>Design in rounds</td><td><code>explore-brand</code></td><td>Director only</td><td>Explores brand identity options in rounds with multiple agents.</td><td>Brings the winner to <code>Design.md</code> via <code>include-idea</code> and refers to <code>explore-logo</code> and <code>explore-web-design</code>.</td></tr>
+					<tr><td>Design in rounds</td><td><code>explore-web-design</code></td><td>Director only</td><td>Explores web design in rounds (range and risk level).</td><td>If no brand exists, asks for <code>explore-brand</code>. Brings the winner via <code>include-idea</code> and proposes <code>create-step</code> to apply it.</td></tr>
+					<tr><td>Design in rounds</td><td><code>explore-logo</code></td><td>Director only</td><td>Explores the project logo in SVG in rounds from <code>Design.md</code>, with proof sheets and visual inspection.</td><td>Brings the winner to "The logo" in <code>Design.md</code> via <code>include-idea</code>.</td></tr>
+					<tr><td>Technical</td><td><code>use-css</code></td><td>Director or AI (guarded)</td><td>USE CSS rules. Only activates if the project has the <code>USE Scribe</code> executable.</td><td>Followed by Implementers in projects with USE Scribe.</td></tr>
+					<tr><td>Technical</td><td><code>use-computer</code></td><td>Director or AI (Codex only)</td><td>3-rule patch for Codex computer use (<code>Control_R+a</code>, maximize, <code>js_reset</code>).</td><td>Pending review of when to retire it.</td></tr>
+				</tbody>
+			</table>
+			<h3>How they connect (quick view)</h3>
+			<ul>
+				<li><strong>Start:</strong> <code>/setup-project</code> (and <code>/setup-subproject</code> if the project splits).</li>
+				<li><strong>Main flow:</strong> <code>/include-idea</code> → <code>/create-step</code> → <code>/do-step</code> (which runs <code>/clean-tests</code> at the end).</li>
+				<li><strong>Direct paths:</strong> <code>/do-change</code> (short plan and reviewer) and <code>/do-tweak</code> (trivial) → after several tweaks or standalone work: <code>/review-and-fix</code>.</li>
+				<li><strong>Periodic audits:</strong> <code>/audit-bases</code> and <code>/audit-work-vs-bases</code> → feed <code>/include-idea</code> and <code>/do-change</code>.</li>
+				<li><strong>Design:</strong> <code>/explore-brand</code> → <code>/explore-logo</code> and <code>/explore-web-design</code> → <code>/include-idea</code> → <code>/create-step</code>.</li>
+			</ul>
+		</section>
+		<section>
+			<h2>Implement</h2>
+			<svg class="diagrama" viewBox="0 0 940 726" role="img" aria-labelledby="titulo-implementar descripcion-implementar"> <!-- Skills that implement, on the left, with what they read and follow in the middle column. -->
+				<title id="titulo-implementar">What the implementing skills follow</title>
+				<desc id="descripcion-implementar">do-step follows Check Preferences, Verifier, use-css, Worktrees, Implement Software, Call Reviewers, clean-tests, Write Summary, Fill Templates, and Steps Management when starting and closing a Step. Steps Management follows Contacts Management when recording who confirms a criterion, shown in the "Review and include" diagram. do-change follows Check Preferences, Worktrees, Implement Software, Call Reviewers, clean-tests, Write Summary, Fill Templates, include-idea before planning to check Bases (and finishes it with the Director if there is a conflict, open questions, or if it warrants a value check when not coming from Approved Ideas), and Bases Management (plus Decisions Management if applicable) when updating Bases. do-change and do-tweak also follow Ideas Management if the Director asks to implement an approved idea, and Ideas Management follows Bases Management when moving a completed idea. Call Reviewers sends Reviewers and Review Software together, and Review Software references Reviewers. do-step, do-change, and reviewers read the project's Bases. do-tweak reads the entry and owner document if starting from an approved idea.</desc>
+				<defs>
+					<marker id="cabeza-implementar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="cabeza-flecha" d="M2 1L8 5L2 9"/></marker>
+				</defs>
+				<line class="flecha" x1="260" y1="120" x2="436" y2="40" marker-end="url(#cabeza-implementar)"/>
+				<line class="flecha" x1="260" y1="120" x2="436" y2="94" marker-end="url(#cabeza-implementar)"/>
+				<line class="flecha" x1="260" y1="120" x2="436" y2="148" marker-end="url(#cabeza-implementar)"/>
+				<line class="flecha" x1="260" y1="120" x2="436" y2="202" marker-end="url(#cabeza-implementar)"/>
+				<line class="flecha" x1="260" y1="120" x2="436" y2="256" marker-end="url(#cabeza-implementar)"/>
+				<line class="flecha" x1="260" y1="120" x2="436" y2="310" marker-end="url(#cabeza-implementar)"/>
+				<line class="flecha" x1="260" y1="120" x2="436" y2="364" marker-end="url(#cabeza-implementar)"/>
+				<line class="flecha" x1="260" y1="120" x2="436" y2="418" marker-end="url(#cabeza-implementar)"/>
+				<line class="flecha flecha-segunda" x1="260" y1="256" x2="436" y2="46" marker-end="url(#cabeza-implementar)"/>
+				<line class="flecha flecha-segunda" x1="260" y1="256" x2="436" y2="208" marker-end="url(#cabeza-implementar)"/>
+				<line class="flecha flecha-segunda" x1="260" y1="256" x2="436" y2="262" marker-end="url(#cabeza-implementar)"/>
+				<line class="flecha flecha-segunda" x1="260" y1="256" x2="436" y2="316" marker-end="url(#cabeza-implementar)"/>
+				<line class="flecha flecha-segunda" x1="260" y1="256" x2="436" y2="370" marker-end="url(#cabeza-implementar)"/>
+				<line class="flecha flecha-segunda" x1="260" y1="256" x2="436" y2="424" marker-end="url(#cabeza-implementar)"/>
+				<line class="flecha" x1="260" y1="120" x2="436" y2="472" marker-end="url(#cabeza-implementar)"/>
+				<line class="flecha flecha-segunda" x1="260" y1="256" x2="436" y2="478" marker-end="url(#cabeza-implementar)"/>
+				<line class="flecha" x1="260" y1="120" x2="436" y2="524" marker-end="url(#cabeza-implementar)"/>
+				<line class="flecha flecha-segunda" x1="260" y1="256" x2="436" y2="532" marker-end="url(#cabeza-implementar)"/>
+				<line class="flecha flecha-segunda" x1="260" y1="256" x2="436" y2="588" marker-end="url(#cabeza-implementar)"/>
+				<line class="flecha flecha-segunda" x1="260" y1="256" x2="436" y2="642" marker-end="url(#cabeza-implementar)"/>
+				<line class="flecha" x1="660" y1="306" x2="746" y2="306" marker-end="url(#cabeza-implementar)"/>
+				<line class="flecha" x1="660" y1="316" x2="746" y2="368" marker-end="url(#cabeza-implementar)"/> <!-- Call Reviewers also sends the area review file (Review Software.md). -->
+				<line class="flecha" x1="836" y1="348" x2="836" y2="334" marker-end="url(#cabeza-implementar)"/> <!-- Review Software complements and references Reviewers.md. -->
+				<path class="flecha" d="M836 388V530H664" marker-end="url(#cabeza-implementar)"/> <!-- Reviewers read Design.md when the change touches the UI. -->
+				<path class="flecha flecha-segunda" d="M40 256H18V456H36" marker-end="url(#cabeza-implementar)"/>
+				<line class="flecha" x1="150" y1="392" x2="150" y2="432" marker-end="url(#cabeza-implementar)"/>
+				<line class="flecha" x1="260" y1="456" x2="436" y2="648" marker-end="url(#cabeza-implementar)"/> <!-- Ideas Management follows Bases Management when moving a completed idea. -->
+				<rect class="caja caja-archivo" x="40" y="436" width="220" height="40" rx="6"/>
+				<text class="texto-titulo" x="150" y="456" text-anchor="middle" dominant-baseline="central">Ideas Management.md</text>
+				<path class="flecha" d="M40 106H8V516H36" marker-end="url(#cabeza-implementar)"/> <!-- do-step follows Steps Management when starting and closing a Step. -->
+				<rect class="caja caja-archivo" x="40" y="496" width="220" height="40" rx="6"/>
+				<text class="texto-titulo" x="150" y="516" text-anchor="middle" dominant-baseline="central">Steps Management.md</text>
+				<rect class="caja caja-habilidad" x="40" y="92" width="220" height="56" rx="8"/>
+				<text class="texto-titulo texto-titulo-habilidad" x="150" y="111" text-anchor="middle" dominant-baseline="central">do-step</text>
+				<text class="texto-secundario-habilidad" x="150" y="130" text-anchor="middle" dominant-baseline="central">green arrows</text>
+				<rect class="caja caja-habilidad" x="40" y="228" width="220" height="56" rx="8"/>
+				<text class="texto-titulo texto-titulo-habilidad" x="150" y="247" text-anchor="middle" dominant-baseline="central">do-change</text>
+				<text class="texto-secundario-habilidad" x="150" y="266" text-anchor="middle" dominant-baseline="central">coral arrows</text>
+				<rect class="caja caja-habilidad" x="40" y="336" width="220" height="56" rx="8"/>
+				<text class="texto-titulo texto-titulo-habilidad" x="150" y="355" text-anchor="middle" dominant-baseline="central">do-tweak</text>
+				<text class="texto-secundario-habilidad" x="150" y="374" text-anchor="middle" dominant-baseline="central">if starting from an approved idea</text>
+				<rect class="caja caja-archivo" x="440" y="20" width="220" height="40" rx="6"/>
+				<text class="texto-titulo" x="550" y="40" text-anchor="middle" dominant-baseline="central">Check Preferences.md</text>
+				<rect class="caja caja-archivo" x="440" y="74" width="220" height="40" rx="6"/> <!-- Only followed by the Stage that creates the Verifier, in the first Step with code. -->
+				<text class="texto-titulo" x="550" y="94" text-anchor="middle" dominant-baseline="central">Verifier.md</text>
+				<rect class="caja caja-habilidad" x="440" y="128" width="220" height="40" rx="6"/> <!-- Only if the Stage touches HTML or CSS. -->
+				<text class="texto-titulo texto-titulo-habilidad" x="550" y="148" text-anchor="middle" dominant-baseline="central">use-css</text>
+				<rect class="caja caja-archivo" x="440" y="182" width="220" height="40" rx="6"/>
+				<text class="texto-titulo" x="550" y="202" text-anchor="middle" dominant-baseline="central">Worktrees.md</text>
+				<rect class="caja caja-archivo" x="440" y="236" width="220" height="40" rx="6"/>
+				<text class="texto-titulo" x="550" y="256" text-anchor="middle" dominant-baseline="central">Implement Software.md</text>
+				<rect class="caja caja-archivo" x="440" y="290" width="220" height="40" rx="6"/>
+				<text class="texto-titulo" x="550" y="310" text-anchor="middle" dominant-baseline="central">Call Reviewers.md</text>
+				<rect class="caja caja-habilidad" x="440" y="344" width="220" height="40" rx="6"/>
+				<text class="texto-titulo texto-titulo-habilidad" x="550" y="364" text-anchor="middle" dominant-baseline="central">clean-tests</text>
+				<rect class="caja caja-archivo" x="440" y="398" width="220" height="40" rx="6"/>
+				<text class="texto-titulo" x="550" y="418" text-anchor="middle" dominant-baseline="central">Write Summary.md</text>
+				<rect class="caja caja-archivo" x="750" y="290" width="172" height="40" rx="6"/>
+				<text class="texto-titulo" x="836" y="310" text-anchor="middle" dominant-baseline="central">Reviewers.md</text>
+				<rect class="caja caja-archivo" x="750" y="348" width="172" height="40" rx="6"/>
+				<text class="texto-titulo" x="836" y="368" text-anchor="middle" dominant-baseline="central">Review Software.md</text>
+				<rect class="caja caja-archivo" x="440" y="452" width="220" height="40" rx="6"/> <!-- Only if the work touches the UI. -->
+				<text class="texto-titulo" x="550" y="472" text-anchor="middle" dominant-baseline="central">Fill Templates.md</text>
+				<rect class="caja caja-bases" x="440" y="506" width="220" height="48" rx="6"/>
+				<text class="texto-titulo texto-titulo-bases" x="550" y="521" text-anchor="middle" dominant-baseline="central">Project Bases</text>
+				<text class="texto-secundario-bases" x="550" y="539" text-anchor="middle" dominant-baseline="central">Steps, Design, and more</text>
+				<rect class="caja caja-habilidad" x="440" y="568" width="220" height="40" rx="6"/> <!-- Before planning a Change, to check Bases and resolve conflicts or questions. -->
+				<text class="texto-titulo texto-titulo-habilidad" x="550" y="588" text-anchor="middle" dominant-baseline="central">include-idea</text>
+				<rect class="caja caja-archivo" x="440" y="622" width="220" height="40" rx="6"/> <!-- Only if the Change updates Bases. -->
+				<text class="texto-titulo" x="550" y="642" text-anchor="middle" dominant-baseline="central">Bases Management.md</text>
+				<rect class="caja caja-habilidad" x="215" y="700" width="12" height="12" rx="2"/> <!-- Color legend, identical in all three drawings. -->
+				<text class="texto-leyenda" x="233" y="706" dominant-baseline="central">Skill</text>
+				<rect class="caja caja-archivo" x="325" y="700" width="12" height="12" rx="2"/>
+				<text class="texto-leyenda" x="343" y="706" dominant-baseline="central">Shared instruction file</text>
+				<rect class="caja caja-bases" x="550" y="700" width="12" height="12" rx="2"/>
+				<text class="texto-leyenda" x="568" y="706" dominant-baseline="central">Project documents</text>
+			</svg>
+		</section>
+		<section>
+			<h2>Review and include</h2>
+			<svg class="diagrama" viewBox="0 0 940 496" role="img" aria-labelledby="titulo-revisar descripcion-revisar"> <!-- Skills that review or include, with what they read and follow. -->
+				<title id="titulo-revisar">What the reviewing and including skills follow</title>
+				<desc id="descripcion-revisar">review-and-fix follows Check Preferences and Call Reviewers (sending Review Software along with Reviewers when the scope includes code), and when it fixes issues and the project has Bases, it follows Bases Management (and Decisions Management, if applicable) when updating them. audit-bases, audit-work-vs-bases, include-idea, setup-subproject, and create-step follow Bases Management and read the project's Bases. include-idea follows Ideas Management when recording an idea, and create-step follows it when moving the idea it turns into a Step. Ideas Management also follows Bases Management when moving a completed idea. include-idea follows Tasks Management when saving a task, and Tasks Management follows Contacts Management when recording who completed it. Ideas Management and setup-subproject follow Decisions Management when recording a decision. clean-tests follows nothing.</desc>
+				<defs>
+					<marker id="cabeza-revisar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="cabeza-flecha" d="M2 1L8 5L2 9"/></marker>
+				</defs>
+				<line class="flecha" x1="260" y1="67" x2="436" y2="40" marker-end="url(#cabeza-revisar)"/>
+				<line class="flecha" x1="260" y1="67" x2="436" y2="94" marker-end="url(#cabeza-revisar)"/>
+				<line class="flecha" x1="260" y1="67" x2="436" y2="180" marker-end="url(#cabeza-revisar)"/>
+				<line class="flecha" x1="260" y1="67" x2="436" y2="242" marker-end="url(#cabeza-revisar)"/>
+				<line class="flecha" x1="260" y1="132" x2="436" y2="186" marker-end="url(#cabeza-revisar)"/>
+				<line class="flecha" x1="260" y1="192" x2="436" y2="192" marker-end="url(#cabeza-revisar)"/>
+				<line class="flecha" x1="260" y1="252" x2="436" y2="198" marker-end="url(#cabeza-revisar)"/>
+				<line class="flecha" x1="260" y1="132" x2="436" y2="248" marker-end="url(#cabeza-revisar)"/>
+				<line class="flecha" x1="260" y1="192" x2="436" y2="256" marker-end="url(#cabeza-revisar)"/>
+				<line class="flecha" x1="260" y1="252" x2="436" y2="264" marker-end="url(#cabeza-revisar)"/>
+				<line class="flecha" x1="660" y1="90" x2="746" y2="90" marker-end="url(#cabeza-revisar)"/>
+				<line class="flecha" x1="660" y1="100" x2="746" y2="152" marker-end="url(#cabeza-revisar)"/> <!-- Call Reviewers also sends Review Software.md. -->
+				<line class="flecha" x1="836" y1="132" x2="836" y2="118" marker-end="url(#cabeza-revisar)"/> <!-- Review Software complements and references Reviewers.md. -->
+				<rect class="caja caja-habilidad" x="40" y="45" width="220" height="44" rx="8"/>
+				<text class="texto-titulo texto-titulo-habilidad" x="150" y="67" text-anchor="middle" dominant-baseline="central">review-and-fix</text>
+				<rect class="caja caja-habilidad" x="40" y="110" width="220" height="44" rx="8"/>
+				<text class="texto-titulo texto-titulo-habilidad" x="150" y="132" text-anchor="middle" dominant-baseline="central">audit-bases</text>
+				<rect class="caja caja-habilidad" x="40" y="170" width="220" height="44" rx="8"/>
+				<text class="texto-titulo texto-titulo-habilidad" x="150" y="192" text-anchor="middle" dominant-baseline="central">audit-work-vs-bases</text>
+				<line class="flecha" x1="260" y1="252" x2="436" y2="314" marker-end="url(#cabeza-revisar)"/>
+				<rect class="caja caja-archivo" x="440" y="294" width="220" height="40" rx="6"/>
+				<text class="texto-titulo" x="550" y="314" text-anchor="middle" dominant-baseline="central">Ideas Management.md</text>
+				<line class="flecha" x1="660" y1="314" x2="716" y2="314" marker-end="url(#cabeza-revisar)"/> <!-- Ideas Management follows Decisions Management when recording a decision. -->
+				<path class="flecha" d="M660 304H690V202H664" marker-end="url(#cabeza-revisar)"/> <!-- Ideas Management follows Bases Management when moving a completed idea. -->
+				<path class="flecha" d="M660 192H820V290" marker-end="url(#cabeza-revisar)"/> <!-- Bases Management follows Decisions Management when the update corresponds to a decision. -->
+				<line class="flecha" x1="260" y1="252" x2="436" y2="420" marker-end="url(#cabeza-revisar)"/> <!-- include-idea follows Tasks Management when saving a task. -->
+				<rect class="caja caja-archivo" x="440" y="400" width="220" height="40" rx="6"/>
+				<text class="texto-titulo" x="550" y="420" text-anchor="middle" dominant-baseline="central">Tasks Management.md</text>
+				<line class="flecha" x1="660" y1="420" x2="716" y2="420" marker-end="url(#cabeza-revisar)"/> <!-- Tasks Management follows Contacts Management when recording who completed a task. -->
+				<rect class="caja caja-archivo" x="720" y="400" width="200" height="40" rx="6"/>
+				<text class="texto-titulo" x="820" y="420" text-anchor="middle" dominant-baseline="central">Contacts Management.md</text>
+				<path class="flecha" d="M260 372H820V338" marker-end="url(#cabeza-revisar)"/> <!-- setup-subproject follows Decisions Management to number the subproject's decisions. -->
+				<rect class="caja caja-archivo" x="720" y="294" width="200" height="40" rx="6"/>
+				<text class="texto-titulo" x="820" y="314" text-anchor="middle" dominant-baseline="central">Decisions Management.md</text>
+				<rect class="caja caja-habilidad" x="40" y="230" width="220" height="44" rx="8"/>
+				<text class="texto-titulo texto-titulo-habilidad" x="150" y="252" text-anchor="middle" dominant-baseline="central">include-idea</text>
+				<rect class="caja caja-habilidad" x="40" y="290" width="220" height="44" rx="8"/> <!-- Followed by do-step and do-change, and can also be invoked by the Director. -->
+				<text class="texto-titulo texto-titulo-habilidad" x="150" y="312" text-anchor="middle" dominant-baseline="central">clean-tests</text>
+				<rect class="caja caja-habilidad" x="40" y="350" width="220" height="44" rx="8"/>
+				<text class="texto-titulo texto-titulo-habilidad" x="150" y="372" text-anchor="middle" dominant-baseline="central">setup-subproject</text>
+				<line class="flecha" x1="260" y1="372" x2="436" y2="204" marker-end="url(#cabeza-revisar)"/>
+				<line class="flecha" x1="260" y1="372" x2="436" y2="272" marker-end="url(#cabeza-revisar)"/>
+				<rect class="caja caja-habilidad" x="40" y="410" width="220" height="44" rx="8"/> <!-- Turns approved ideas into Steps when it is their turn. -->
+				<text class="texto-titulo texto-titulo-habilidad" x="150" y="432" text-anchor="middle" dominant-baseline="central">create-step</text>
+				<line class="flecha" x1="260" y1="432" x2="436" y2="210" marker-end="url(#cabeza-revisar)"/>
+				<line class="flecha" x1="260" y1="432" x2="436" y2="280" marker-end="url(#cabeza-revisar)"/>
+				<line class="flecha" x1="260" y1="432" x2="436" y2="324" marker-end="url(#cabeza-revisar)"/>
+				<rect class="caja caja-archivo" x="440" y="20" width="220" height="40" rx="6"/>
+				<text class="texto-titulo" x="550" y="40" text-anchor="middle" dominant-baseline="central">Check Preferences.md</text>
+				<rect class="caja caja-archivo" x="440" y="74" width="220" height="40" rx="6"/>
+				<text class="texto-titulo" x="550" y="94" text-anchor="middle" dominant-baseline="central">Call Reviewers.md</text>
+				<rect class="caja caja-archivo" x="440" y="172" width="220" height="40" rx="6"/>
+				<text class="texto-titulo" x="550" y="192" text-anchor="middle" dominant-baseline="central">Bases Management.md</text>
+				<rect class="caja caja-archivo" x="750" y="74" width="172" height="40" rx="6"/>
+				<text class="texto-titulo" x="836" y="94" text-anchor="middle" dominant-baseline="central">Reviewers.md</text>
+				<rect class="caja caja-archivo" x="750" y="132" width="172" height="40" rx="6"/>
+				<text class="texto-titulo" x="836" y="152" text-anchor="middle" dominant-baseline="central">Review Software.md</text>
+				<rect class="caja caja-bases" x="440" y="238" width="220" height="48" rx="6"/>
+				<text class="texto-titulo texto-titulo-bases" x="550" y="253" text-anchor="middle" dominant-baseline="central">Project Bases</text>
+				<text class="texto-secundario-bases" x="550" y="271" text-anchor="middle" dominant-baseline="central">All</text>
+				<rect class="caja caja-habilidad" x="215" y="470" width="12" height="12" rx="2"/> <!-- Color legend, identical in all three drawings. -->
+				<text class="texto-leyenda" x="233" y="476" dominant-baseline="central">Skill</text>
+				<rect class="caja caja-archivo" x="325" y="470" width="12" height="12" rx="2"/>
+				<text class="texto-leyenda" x="343" y="476" dominant-baseline="central">Shared instruction file</text>
+				<rect class="caja caja-bases" x="550" y="470" width="12" height="12" rx="2"/>
+				<text class="texto-leyenda" x="568" y="476" dominant-baseline="central">Project documents</text>
+			</svg>
+		</section>
+		<section>
+			<h2>Design</h2>
+			<svg class="diagrama" viewBox="0 0 940 292" role="img" aria-labelledby="titulo-diseno descripcion-diseno"> <!-- Design skills, with what they read and follow. -->
+				<title id="titulo-diseno">What the design skills follow</title>
+				<desc id="descripcion-diseno">explore-brand, explore-logo, and explore-web-design follow Check Preferences and Design Rounds, and explore-web-design also follows Fill Templates. All three read the project's Bases.</desc>
+				<defs>
+					<marker id="cabeza-diseno" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="cabeza-flecha" d="M2 1L8 5L2 9"/></marker>
+				</defs>
+				<line class="flecha" x1="260" y1="50" x2="436" y2="34" marker-end="url(#cabeza-diseno)"/>
+				<line class="flecha" x1="260" y1="50" x2="436" y2="90" marker-end="url(#cabeza-diseno)"/>
+				<line class="flecha" x1="260" y1="50" x2="436" y2="210" marker-end="url(#cabeza-diseno)"/>
+				<line class="flecha" x1="260" y1="110" x2="436" y2="46" marker-end="url(#cabeza-diseno)"/>
+				<line class="flecha" x1="260" y1="110" x2="436" y2="100" marker-end="url(#cabeza-diseno)"/>
+				<line class="flecha" x1="260" y1="110" x2="436" y2="160" marker-end="url(#cabeza-diseno)"/>
+				<line class="flecha" x1="260" y1="110" x2="436" y2="222" marker-end="url(#cabeza-diseno)"/>
+				<line class="flecha" x1="260" y1="170" x2="436" y2="110" marker-end="url(#cabeza-diseno)"/>
+				<line class="flecha" x1="260" y1="170" x2="436" y2="234" marker-end="url(#cabeza-diseno)"/>
+				<rect class="caja caja-habilidad" x="40" y="28" width="220" height="44" rx="8"/>
+				<text class="texto-titulo texto-titulo-habilidad" x="150" y="50" text-anchor="middle" dominant-baseline="central">explore-brand</text>
+				<rect class="caja caja-habilidad" x="40" y="88" width="220" height="44" rx="8"/>
+				<text class="texto-titulo texto-titulo-habilidad" x="150" y="110" text-anchor="middle" dominant-baseline="central">explore-web-design</text>
+				<rect class="caja caja-habilidad" x="40" y="148" width="220" height="44" rx="8"/>
+				<text class="texto-titulo texto-titulo-habilidad" x="150" y="170" text-anchor="middle" dominant-baseline="central">explore-logo</text>
+				<rect class="caja caja-archivo" x="440" y="20" width="220" height="40" rx="6"/>
+				<text class="texto-titulo" x="550" y="40" text-anchor="middle" dominant-baseline="central">Check Preferences.md</text>
+				<rect class="caja caja-archivo" x="440" y="80" width="220" height="40" rx="6"/>
+				<text class="texto-titulo" x="550" y="100" text-anchor="middle" dominant-baseline="central">Design Rounds.md</text>
+				<rect class="caja caja-archivo" x="440" y="140" width="220" height="40" rx="6"/> <!-- Followed by explore-web-design at the start. -->
+				<text class="texto-titulo" x="550" y="160" text-anchor="middle" dominant-baseline="central">Fill Templates.md</text>
+				<rect class="caja caja-bases" x="440" y="200" width="220" height="48" rx="6"/>
+				<text class="texto-titulo texto-titulo-bases" x="550" y="215" text-anchor="middle" dominant-baseline="central">Project Bases</text>
+				<text class="texto-secundario-bases" x="550" y="233" text-anchor="middle" dominant-baseline="central">Design and more</text>
+				<rect class="caja caja-habilidad" x="215" y="266" width="12" height="12" rx="2"/> <!-- Color legend, identical in all three drawings. -->
+				<text class="texto-leyenda" x="233" y="272" dominant-baseline="central">Skill</text>
+				<rect class="caja caja-archivo" x="325" y="266" width="12" height="12" rx="2"/>
+				<text class="texto-leyenda" x="343" y="272" dominant-baseline="central">Shared instruction file</text>
+				<rect class="caja caja-bases" x="550" y="266" width="12" height="12" rx="2"/>
+				<text class="texto-leyenda" x="568" y="272" dominant-baseline="central">Project documents</text>
+			</svg>
+		</section>
+		<section>
+			<h2>What they use from each project's Bases</h2>
+			<p>Skills read Bases, and nearly everything that changes them goes through <code>include-idea</code>, with the Director's approval.</p>
+			<table>
+				<thead>
+					<tr><th>Who</th><th>Reads</th><th>Changes</th></tr>
+				</thead>
+				<tbody>
+					<tr><td><code>do-step</code></td><td>The Step in <code>Pending Steps.md</code>, the <code>Glossary</code>, whatever else it needs, and if the Stage touches the UI, <code>Design.md</code></td><td>Closes the Step as specified in <code>Steps Management.md</code>: moves it with its closing date to <code>Completed Steps.md</code> or, if a human-confirmed criterion is still pending, checks off the rest and leaves it open. Before planning, resolves any "To be defined" items with the Director via <code>include-idea</code>, and fills in missing parts of <code>Design.md</code> with the Director if desired. Everything else is proposed to the Director</td></tr>
+					<tr><td><code>do-change</code></td><td>The Bases that <code>include-idea</code> reads before planning and, if it touches the UI, <code>Design.md</code></td><td>Missing parts of <code>Design.md</code>, with the Director, if desired. If it conflicts, has open questions, or (when not from <code>Approved Ideas.md</code>) warrants a value check, completes <code>include-idea</code> with the Director and only proceeds if approved to do now. If the idea is in <code>Approved Ideas.md</code> (previously or from that conversation), moves it to the owner document when done. Otherwise, if warranted, updates the owner document and, if applicable, <code>Decisions.md</code> (and before running the Verifier if the Verifier checks that value against code)</td></tr>
+					<tr><td><code>do-tweak</code></td><td>The entry and owner document if the Director asks to implement an approved idea</td><td>In that case, moves the idea to the owner document</td></tr>
+					<tr><td>Reviewers, via <code>Reviewers.md</code> and <code>Review Software.md</code></td><td>If the change touches the UI, <code>Design.md</code>. The Plan Reviewer also receives the Step from <code>Pending Steps.md</code></td><td>Nothing: read-only</td></tr>
+					<tr><td><code>include-idea</code></td><td><code>Index.md</code>, files related to the idea, <code>Decisions.md</code>, <code>Proposed Ideas.md</code>, <code>Approved Ideas.md</code>, <code>Pending Tasks.md</code>, <code>Discarded Ideas.md</code>, and <code>Glossary.md</code></td><td><code>Proposed Ideas.md</code>, <code>Approved Ideas.md</code>, or <code>Discarded Ideas.md</code>, as decided by the Director. When approving an idea, the AI leaves a reference in the owner document, unless it is already done or writing it is all it asks: then it writes it straight into the owner document. Tasks go into <code>Pending Tasks.md</code>.</td></tr>
+					<tr><td><code>setup-project</code></td><td>Compares project configuration against <code>Templates/</code> and its connector in <code>Connectors/</code></td><td>Copies or completes <code>Bases/</code>, <code>Files/</code>, <code>AGENTS.md</code>, <code>CLAUDE.md</code>, and config files. In already-connected projects, does not touch <code>Bases/</code> or overwrite content without Director approval</td></tr>
+					<tr><td><code>setup-subproject</code></td><td><code>Index.md</code> and anything already written on the subproject's topic</td><td>Creates or updates its folder (with its <code>Index.md</code>, <code>Rationale.md</code>, and <code>Decisions.md</code>), moves existing topic material into it, and adds it to the parent index and parent <code>Decisions.md</code></td></tr>
+					<tr><td><code>create-step</code></td><td>The idea in <code>Approved Ideas.md</code>, its owner document, other approved ideas, <code>Pending Tasks.md</code>, <code>Pending Steps.md</code>, and <code>Completed Steps.md</code></td><td>Proposes which other ideas and tasks belong in the same Step. With Director approval, records the Steps in <code>Pending Steps.md</code>, moves ideas to their owner documents, and removes included one-off tasks from <code>Pending Tasks.md</code>. Also fixes a Step that does not meet the definition, or adds an idea to it</td></tr>
+					<tr><td><code>audit-bases</code></td><td>All of Bases, starting from <code>Index.md</code>, except <code>Proposed Ideas.md</code></td><td>Only unambiguous mechanical fixes (obvious broken links, Glossary, and stale references), left unstaged. Anything else the Director accepts goes through <code>include-idea</code></td></tr>
+					<tr><td><code>audit-work-vs-bases</code></td><td>All documents in <code>Bases</code>, starting from <code>Index.md</code>, except the ideas files, <code>Completed Steps.md</code>, and <code>Completed Tasks.md</code>. Extracts unbuilt work from <code>Pending Steps.md</code> so it does not count as a difference.</td><td>Only unambiguous mechanical fixes (left unstaged). Anything else the Director accepts goes through <code>include-idea</code></td></tr>
+					<tr><td><code>explore-brand</code></td><td>Why the project exists, who it is for, and its character</td><td>Via <code>include-idea</code>, <code>Design.md</code>. Copies the chosen option into <code>Bases/Design/Brand/</code></td></tr>
+					<tr><td><code>explore-web-design</code></td><td><code>Design.md</code>, <code>Rationale.md</code>, and who the project is for</td><td>Missing parts of <code>Design.md</code>, with the Director, if desired. Via <code>include-idea</code>, <code>Design.md</code>. Copies the chosen option into <code>Bases/Design/Web/</code></td></tr>
+					<tr><td><code>explore-logo</code></td><td><code>Design.md</code> and <code>Rationale.md</code></td><td>Via <code>include-idea</code>, the "The logo" section of <code>Design.md</code>. Copies the chosen option and its SVGs into <code>Bases/Design/Logo/</code></td></tr>
+					<tr><td><code>review-and-fix</code></td><td>If the project has <code>Bases</code> and it fixes issues, looks up what relates to what changed</td><td>If it fixes issues, updating Bases is warranted, and there are no conflicts or open questions, updates the owner document and, if applicable, <code>Decisions.md</code>. If there is a conflict or question, does not edit them and proposes <code>include-idea</code></td></tr>
+					<tr><td><code>clean-tests</code>, <code>use-css</code>, and <code>use-computer</code></td><td>Nothing: they do not use them</td><td>Nothing</td></tr>
+				</tbody>
+			</table>
+		</section>
+		<section>
+			<h2>What they propose to the Director</h2>
+			<p>Not followed automatically: the skill proposes it to the Director, who decides whether to invoke it.</p>
+			<table>
+				<thead>
+					<tr><th>Skill</th><th>Proposes</th><th>When</th></tr>
+				</thead>
+				<tbody>
+					<tr><td><code>do-step</code></td><td><code>create-step</code>, <code>include-idea</code>, and <code>explore-brand</code></td><td><code>create-step</code>, if the Step does not meet its definition. <code>include-idea</code>, at the end, to fix Bases or bring in feedback. <code>explore-brand</code>, if the Step touches the UI and most of the brand is missing.</td></tr>
+					<tr><td><code>do-change</code></td><td><code>include-idea</code>, <code>create-step</code> and then <code>do-step</code>, or <code>explore-brand</code></td><td>The first three, if the Change does not fit due to size, database, or architecture (or just <code>create-step</code> and <code>do-step</code> if it already updated Bases while resolving a conflict). <code>explore-brand</code>, if the Change touches the UI and most of the brand is missing.</td></tr>
+					<tr><td><code>do-tweak</code></td><td><code>do-change</code>, <code>include-idea</code>, or <code>review-and-fix</code></td><td><code>do-change</code>, if a new test is needed, or it touches security or new logic spread across multiple files. <code>include-idea</code> (for a task or to continue to <code>create-step</code> and <code>do-step</code>), if it touches the database or architecture, or is a large change adding a complete new feature. <code>review-and-fix</code>, at the end, after several tweaks.</td></tr>
+					<tr><td><code>include-idea</code></td><td><code>create-step</code></td><td>If the idea fits in a queued Step, or if it is its turn and should be done as a Step.</td></tr>
+					<tr><td><code>create-step</code></td><td><code>include-idea</code></td><td>If what is to be turned into a Step, or added to one, is not yet an approved idea or a one-off task.</td></tr>
+					<tr><td><code>review-and-fix</code></td><td><code>do-change</code> and <code>include-idea</code></td><td><code>do-change</code>, for any suggestions the Director wants. <code>include-idea</code>, if at the end it finds a conflict or open question in Bases.</td></tr>
+					<tr><td><code>audit-bases</code></td><td><code>include-idea</code></td><td>For the answers the Director wants to include.</td></tr>
+					<tr><td><code>audit-work-vs-bases</code></td><td><code>include-idea</code>, and then <code>do-change</code></td><td>For each difference the Director decides to fix.</td></tr>
+					<tr><td><code>explore-brand</code></td><td><code>include-idea</code>, <code>explore-logo</code>, and <code>explore-web-design</code></td><td>At the end, with the chosen brand.</td></tr>
+					<tr><td><code>explore-web-design</code></td><td><code>explore-brand</code>, and at the end <code>include-idea</code> and <code>create-step</code></td><td>First if the project has no brand, at the end with the chosen option, and <code>create-step</code> to turn applying it to the site into Steps.</td></tr>
+				</tbody>
+			</table>
+		</section>
+		<section>
+			<h2>What repeats and its cap</h2>
+			<p>Reviewer caps are defaults: each Director adjusts them in their preferences.</p>
+			<table>
+				<thead>
+					<tr><th>What repeats</th><th>Where</th><th>Cap</th></tr>
+				</thead>
+				<tbody>
+					<tr><td>Plan Reviewer</td><td><code>do-step</code></td><td>3 rounds, <code>PlanReviewer</code></td></tr>
+					<tr><td>Test Reviewer</td><td><code>do-step</code></td><td>5 rounds, <code>TestReviewer</code></td></tr>
+					<tr><td>Stage Reviewer</td><td><code>do-step</code> and <code>do-change</code></td><td>3 rounds, <code>StageReviewer</code></td></tr>
+					<tr><td>Gate Reviewer</td><td><code>do-step</code></td><td>3 rounds, <code>GateReviewer</code></td></tr>
+					<tr><td>Final Reviewer</td><td><code>do-step</code></td><td>5 rounds, <code>FinalReviewer</code></td></tr>
+					<tr><td>Principal Reviewer</td><td><code>review-and-fix</code></td><td>5 rounds, <code>ReviewAndFix</code></td></tr>
+					<tr><td>Verifier, while working</td><td><code>do-step</code>, <code>do-change</code>, and <code>review-and-fix</code></td><td>10 rounds, then notifies</td></tr>
+					<tr><td>Tweak verification</td><td><code>do-tweak</code></td><td>3 rounds, then notifies</td></tr>
+					<tr><td>Verifier, in integrated review</td><td><code>do-step</code></td><td>3 rounds, then notifies</td></tr>
+					<tr><td>Verifier, after cleaning</td><td><code>clean-tests</code></td><td>No number: if cleanup breaks it, fix or undo</td></tr>
+					<tr><td>Plan revisions</td><td><code>do-step</code> and <code>do-change</code></td><td>The Director, if the <code>ApprovePlan</code> stop is enabled</td></tr>
+					<tr><td>Design rounds</td><td><code>explore-brand</code> and <code>explore-web-design</code></td><td>The Director, when choosing</td></tr>
+				</tbody>
+			</table>
+		</section>
+	</main>
+</body>
+</html>

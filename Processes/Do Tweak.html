@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"> <!-- View for the Director only, drawn from skills/do-tweak/Software.md and Do Tweak.md: AIs do not read this file except to redraw it when those change. -->
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Do Tweak</title>
+	<link rel="stylesheet" href="Diagrams.css">
+</head>
+<body>
+	<main class="flujo">
+		<h1>Do Tweak</h1>
+		<p>Each column is an actor and time flows downward. Solid arrows are requests or notices, and dashed arrows are replies. The dashed box is a loop that repeats until its condition is met.</p>
+		<p>The arrow to the Verifier only runs if the project has a Verifier or tests: it runs the Light Verifier, or the project's tests if it does not have a Verifier yet (if it has neither, that loop is skipped). Light mode skips type-checking tests, UI tests, regression tests for fixed bugs, and heavy tests, which are tests taking more than 0.3 seconds.</p>
+		<p>This diagram is drawn from skills/do-tweak/Software.md and Do Tweak.md: if there are operational differences, the skill takes precedence; for everything else, the explanation does.</p>
+		<p>It shows the software area. Each Tweak covers a single area, and each area has its instructions in its own file inside the /do-tweak folder.</p>
+		<section>
+			<h2>How a Tweak is done</h2>
+			<svg class="diagrama" viewBox="0 0 940 1060" role="img" aria-labelledby="titulo-ajuste descripcion-ajuste"> <!-- Sequence diagram of a Tweak, with three actors in columns: there is no reviewer. -->
+				<title id="titulo-ajuste">Who talks to whom in a Tweak</title>
+				<desc id="descripcion-ajuste">With /do-tweak, or implicitly when the Director asks to change code in a normal conversation without invoking another skill, a single session makes a Tweak directly on the main branch. It checks that it is on the main branch and, if require-clean is yes (default on explicit invocation), that there are no unstaged changes. In implicit mode require-clean is no and it announces itself in one short sentence at the start. It checks from what it sees while working that it really is a Tweak, applies it with linter auto-fix on touched files, rereads what changed, and if the project has a Verifier or tests, runs the Light Verifier until it passes (or the project's tests if there is no Verifier yet), with a cap of 3 rounds. If it has neither, that loop is skipped. Its changes remain unstaged on the main branch. It tells the Director what changed and where to look, and ends with a notice (omitted on subsequent implicit tweaks in the same conversation): the Tweak was not reviewed as thoroughly as with /do-step or /do-change, and after several tweaks they can stage the changes and run /review-and-fix. The Director reviews the changes and then stages, commits, pushes, and deploys.</desc>
+				<defs>
+					<marker id="cabeza-ajuste" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="cabeza-flecha" d="M2 1L8 5L2 9"/></marker>
+				</defs>
+				<path class="linea-de-vida" d="M270 72V88M270 110V652M270 700V716M270 764V780M270 828V842"/> <!-- Each lifeline is split at the band and boxes so no line crosses through them. -->
+				<path class="linea-de-vida" d="M470 72V88M470 110V156M470 204V220M470 268V284M470 332V348M470 396V528M470 576V842"/>
+				<path class="linea-de-vida" d="M670 72V88M670 110V842"/>
+				<rect class="caja caja-director" x="202" y="20" width="136" height="52" rx="8"/>
+				<text class="texto-titulo texto-titulo-director" x="270" y="38" text-anchor="middle" dominant-baseline="central">Director</text>
+				<text class="texto-secundario texto-secundario-director" x="270" y="56" text-anchor="middle" dominant-baseline="central">Decides and reviews</text>
+				<rect class="caja caja-misma-empresa" x="402" y="20" width="136" height="52" rx="8"/>
+				<text class="texto-titulo texto-titulo-misma-empresa" x="470" y="38" text-anchor="middle" dominant-baseline="central">Session</text>
+				<text class="texto-secundario texto-secundario-misma-empresa" x="470" y="56" text-anchor="middle" dominant-baseline="central">Makes the Tweak</text>
+				<rect class="caja caja-neutra" x="602" y="20" width="136" height="52" rx="8"/>
+				<text class="texto-titulo" x="670" y="38" text-anchor="middle" dominant-baseline="central">Verifier</text>
+				<text class="texto-secundario" x="670" y="56" text-anchor="middle" dominant-baseline="central">Program, no AI</text>
+				<rect class="caja caja-neutra" x="20" y="88" width="900" height="22" rx="4"/>
+				<text class="texto-secundario" x="32" y="99" dominant-baseline="central">Tweak, with /do-tweak: single session, directly on the main branch</text>
+				<text class="texto-secundario" x="370" y="134" text-anchor="middle">/do-tweak</text> <!-- Invoked explicitly or activated implicitly in normal conversation when the project's AGENTS.md requires it. -->
+				<line class="flecha" x1="274" y1="142" x2="466" y2="142" marker-end="url(#cabeza-ajuste)"/>
+				<rect class="caja caja-misma-empresa" x="355" y="156" width="230" height="48" rx="6"/>
+				<text class="texto-titulo texto-titulo-misma-empresa" x="470" y="172" text-anchor="middle" dominant-baseline="central">Checks the branch</text>
+				<text class="texto-secundario texto-secundario-misma-empresa" x="470" y="189" text-anchor="middle" dominant-baseline="central">main (and clean if required)</text>
+				<rect class="caja caja-misma-empresa" x="345" y="220" width="250" height="48" rx="6"/> <!-- The boundary is checked from what the session sees while making the Tweak, because investigating further would outweigh the Tweak. -->
+				<text class="texto-titulo texto-titulo-misma-empresa" x="470" y="236" text-anchor="middle" dominant-baseline="central">Checks the boundary</text>
+				<text class="texto-secundario texto-secundario-misma-empresa" x="470" y="253" text-anchor="middle" dominant-baseline="central">from what it sees, no extra digging</text>
+				<rect class="caja caja-misma-empresa" x="345" y="284" width="250" height="48" rx="6"/>
+				<text class="texto-titulo texto-titulo-misma-empresa" x="470" y="300" text-anchor="middle" dominant-baseline="central">Makes the Tweak</text>
+				<text class="texto-secundario texto-secundario-misma-empresa" x="470" y="317" text-anchor="middle" dominant-baseline="central">with linter auto-fix</text>
+				<rect class="caja caja-misma-empresa" x="380" y="348" width="180" height="48" rx="6"/>
+				<text class="texto-titulo texto-titulo-misma-empresa" x="470" y="364" text-anchor="middle" dominant-baseline="central">Rereads changes</text>
+				<text class="texto-secundario texto-secundario-misma-empresa" x="470" y="381" text-anchor="middle" dominant-baseline="central">with git diff</text>
+				<rect class="marco-ciclo" x="395" y="412" width="350" height="100" rx="6"/> <!-- The session runs the Light Verifier (or the project's tests if there is no Verifier yet) and fixes until it passes, up to 3 rounds. -->
+				<text class="texto-secundario" x="570" y="430" text-anchor="middle">Until it passes, or 3 rounds</text>
+				<text class="texto-secundario" x="570" y="458" text-anchor="middle">Runs light or tests, if present</text>
+				<line class="flecha" x1="474" y1="466" x2="666" y2="466" marker-end="url(#cabeza-ajuste)"/>
+				<text class="texto-secundario" x="570" y="488" text-anchor="middle">Pass or fail</text>
+				<line class="flecha flecha-respuesta" x1="666" y1="496" x2="474" y2="496" marker-end="url(#cabeza-ajuste)"/>
+				<rect class="caja caja-misma-empresa" x="382" y="528" width="176" height="48" rx="6"/> <!-- Changes stay unstaged, because the session never stages or commits anything. -->
+				<text class="texto-titulo texto-titulo-misma-empresa" x="470" y="544" text-anchor="middle" dominant-baseline="central">Left unstaged</text>
+				<text class="texto-secundario texto-secundario-misma-empresa" x="470" y="561" text-anchor="middle" dominant-baseline="central">on main</text>
+				<text class="texto-secundario" x="370" y="600" text-anchor="middle">What changed and where to look</text>
+				<line class="flecha" x1="466" y1="608" x2="274" y2="608" marker-end="url(#cabeza-ajuste)"/>
+				<text class="texto-secundario" x="370" y="630" text-anchor="middle">Notice: lighter review</text> <!-- Appears on explicit invocations and on the first implicit tweak in a conversation. Omitted on subsequent implicit tweaks. -->
+				<line class="flecha" x1="466" y1="638" x2="274" y2="638" marker-end="url(#cabeza-ajuste)"/>
+				<rect class="caja caja-director" x="185" y="652" width="170" height="48" rx="6"/>
+				<text class="texto-titulo texto-titulo-director" x="270" y="668" text-anchor="middle" dominant-baseline="central">Reviews the Tweak</text>
+				<text class="texto-secundario texto-secundario-director" x="270" y="685" text-anchor="middle" dominant-baseline="central">before committing</text>
+				<rect class="caja caja-director" x="202" y="716" width="136" height="48" rx="6"/>
+				<text class="texto-titulo texto-titulo-director" x="270" y="732" text-anchor="middle" dominant-baseline="central">Stages</text>
+				<text class="texto-secundario texto-secundario-director" x="270" y="749" text-anchor="middle" dominant-baseline="central">what is approved</text>
+				<rect class="caja caja-director" x="189" y="780" width="162" height="48" rx="6"/>
+				<text class="texto-titulo texto-titulo-director" x="270" y="796" text-anchor="middle" dominant-baseline="central">Commits, pushes,</text>
+				<text class="texto-secundario texto-secundario-director" x="270" y="813" text-anchor="middle" dominant-baseline="central">and deploys</text>
+				<text class="texto-secundario" x="470" y="868" text-anchor="middle">Does not check preferences or read Bases (except for an approved idea), and skips plan, new tests, reviewers, Full Verifier, test cleanup, and summary.</text> <!-- Notes for what does not fit on the arrows: what is skipped, what happens on failure, and occasional cases. -->
+				<text class="texto-secundario" x="470" y="890" text-anchor="middle">↻ If not on the main branch, or if require-clean is yes and there are unstaged changes, it notifies the Director and does not start.</text>
+				<text class="texto-secundario" x="470" y="912" text-anchor="middle">↻ In normal conversation it activates automatically with require-clean: no, announces at the start, and omits the closing notice on follow-up tweaks.</text>
+				<text class="texto-secundario" x="470" y="934" text-anchor="middle">↻ If it is not a Tweak, or grows beyond one, it stops and proposes /do-change or /include-idea (for a task or Step).</text>
+				<text class="texto-secundario" x="470" y="956" text-anchor="middle">↻ If it sees that a test asserts what it is about to change, it asks the Director before changing it.</text>
+				<text class="texto-secundario" x="470" y="978" text-anchor="middle">↻ If something fails that the Tweak did not touch, it notifies the Director instead of fixing it.</text>
+				<text class="texto-secundario" x="470" y="1000" text-anchor="middle">↻ If it touches logic, it points out which lines deserve closer inspection.</text>
+				<rect class="caja caja-director" x="293" y="1030" width="12" height="12" rx="2"/> <!-- Color legend for the actors in this diagram. -->
+				<text class="texto-secundario" x="311" y="1036" dominant-baseline="central">Director</text>
+				<rect class="caja caja-misma-empresa" x="386" y="1030" width="12" height="12" rx="2"/>
+				<text class="texto-secundario" x="404" y="1036" dominant-baseline="central">Session, with AI</text>
+				<rect class="caja caja-neutra" x="529" y="1030" width="12" height="12" rx="2"/>
+				<text class="texto-secundario" x="547" y="1036" dominant-baseline="central">Verifier, no AI</text>
+			</svg>
+		</section>
+	</main>
+</body>
+</html>

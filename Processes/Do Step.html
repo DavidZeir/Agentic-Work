@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en"> <!-- View for the Director only, drawn from skills/do-step/Software.md and Do Step.md: AIs do not read this file except to redraw it when those change. -->
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Do Step</title>
+	<link rel="stylesheet" href="Diagrams.css">
+	<style>
+		@layer semantica_local {
+
+			.flujo { /* Local extension for Do Step: only adds the disabled-stop variant, which does not exist in the other diagrams. */
+
+				& .caja-desactivada { /* Local variant for a Director stop disabled by default in preferences; placed in local semantics because only this diagram uses it. */
+					fill-opacity: 0.4;
+					stroke-dasharray: 4 3;
+				}
+
+			}
+
+		}
+	</style>
+</head>
+<body>
+	<main class="flujo">
+		<h1>Do Step</h1>
+		<p>Each column is an actor and time flows downward. Solid arrows are requests and dashed arrows are replies. Dashed boxes are loops that repeat until their condition is met, or blocks that only run when needed.</p>
+		<p>Arrows to the Verifier labeled "full" run the Full Verifier, including all tests and their type-checking. The rest run the Light Verifier, which skips test type-checking, UI tests, regression tests for fixed bugs, and heavy tests, which are tests taking more than 0.3 seconds. In the first Step with code of a project or subproject, each arrow to the Verifier is skipped while it does not yet exist in the corresponding worktree.</p>
+		<p>This diagram is drawn from skills/do-step/Software.md and Do Step.md: if there are operational differences, the skill takes precedence; for everything else, the explanation does.</p>
+		<p>It shows the software area. Each Step covers a single area, and each area has its instructions in its own file inside the /do-step folder.</p>
+		<section>
+			<h2>How a Step is done</h2>
+			<svg class="diagrama" viewBox="0 0 940 4234" role="img" aria-labelledby="titulo-paso descripcion-paso"> <!-- Sequence diagram with six actors in columns: a Step from planning to closing. -->
+				<title id="titulo-paso">Who talks to whom when doing a Step</title>
+				<desc id="descripcion-paso">Doing a Step: with /do-step the Leader checks that the main branch has no uncommitted changes and that the Step meets the Step definition, or proposes fixing it to the Director. If the Step has "To be defined" items, the Leader resolves them with the Director via /include-idea. Next it writes the plans, reviewed by the Plan Reviewer and approved by the Director if ApprovePlan is enabled, and then, if any criterion is verifiable by a program, the acceptance tests, which it runs to confirm they fail and which the Test Reviewer reviews up to its round cap (they go through the Director only if ReviewTests is enabled). The tests are committed on the integration branch and protected. Before the Stages, if the Verifier already exists, the main branch must pass the Full Verifier. Each Stage, in parallel or in series, is coded by an Implementer in its own branch and worktree, set up with npm run setup (if it already exists): it runs only focused tests while coding, and UI tests in Chromium only, inspects the app with screenshots and logs, runs the Light Verifier until it passes (capped at 10 rounds), commits on its branch, and iterates with the Stage Reviewer until approved or the round cap is reached. If it needs a Director decision, it asks through the Leader. At each Stage gate, the Leader runs the Light Verifier again, runs twin tests for its acceptance tests with different data if enabled, and calls the Gate Reviewer, fixing findings itself until approved or the round cap is reached. Then it merges the Stage and runs the Light Verifier on the integration branch. With all Stages merged, it runs the Full Verifier, and the Final Reviewer reviews everything blind. The Leader dismisses intentional choices, fixes or argues blockers while rounds remain, running the Light Verifier after each fix (at the cap, any open blocker goes to unresolved findings with both sides' arguments if they disagreed), applies appropriate suggestions, and leaves those requiring a decision for the Director. At the end it cleans tests with /clean-tests, including acceptance tests, and runs the Full Verifier. Next it writes the summary with what the Director needs to review and decide, logs its figures in Metrics.csv, and draws the code view. The merge, done by the Leader, leaves everything unstaged on the main branch with the Step files in History/, and the Leader runs the Full Verifier on that combination. Then it links the summary and code view to the Director without repeating the summary in chat, and the Director takes any chosen fixes one by one to /include-idea. If the Director requests fixes on the main branch before committing, the Leader makes them there and re-runs the Full Verifier and Final Reviewer. Then the Director stages, commits, pushes, and deploys. When the Step ends, the Director gives feedback, the Leader proposes adjustments and Verifier rules, checks Bases against code, and if no human confirmation is pending, moves the entry from Pending Steps.md to the top of Completed Steps.md with the date. Once the Director commits the changes on the main branch, the Leader deletes the worktrees and branches (reviewer responses remain in History/ alongside Step history). Numbered badges mark what the Director configures in preferences, and dashed Director boxes mark stops disabled by default. In the first Step with code of a project or subproject, each run of npm run setup and the Verifier is skipped while they do not yet exist in the corresponding worktree.</desc>
+				<defs>
+					<marker id="cabeza-paso" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="cabeza-flecha" d="M2 1L8 5L2 9"/></marker>
+				</defs>
+				<path class="linea-de-vida" d="M95 72V88M95 110V364M95 412V476M95 498V724M95 772V790M95 812V890M95 912V1696M95 1718V2048M95 2096V2174M95 2196V2600M95 2622V3044M95 3092V3232M95 3280V3296M95 3344V3362M95 3384V3524M95 3572V3778"/> <!-- Each lifeline is split at bands and boxes so no line crosses through them. -->
+				<path class="linea-de-vida" d="M245 72V88M245 110V210M245 258V476M245 498V568M245 616V724M245 772V790M245 812V890M245 912V1696M245 1718V1848M245 1896V1970M245 2018V2048M245 2096V2174M245 2196V2390M245 2452V2466M245 2514V2600M245 2622V2638M245 2686V2762M245 2810V2826M245 2874V2890M245 2938V3138M245 3186V3362M245 3384V3430M245 3478V3588M245 3636V3652M245 3700V3716M245 3764V3778"/>
+				<path class="linea-de-vida" d="M395 72V88M395 110V476M395 498V790M395 812V890M395 912V958M395 1006V1022M395 1070V1216M395 1264V1394M395 1442V1696M395 1718V2174M395 2196V2600M395 2622V3362M395 3384V3778"/>
+				<path class="linea-de-vida" d="M545 72V88M545 110V476M545 498V790M545 812V890M545 912V1696M545 1718V2174M545 2196V2600M545 2622V3362M545 3384V3778"/>
+				<path class="linea-de-vida" d="M695 72V88M695 110V476M695 498V790M695 812V890M695 912V1696M695 1718V2174M695 2196V2600M695 2622V3362M695 3384V3778"/>
+				<path class="linea-de-vida" d="M845 72V88M845 110V476M845 498V790M845 812V890M845 912V1696M845 1718V2174M845 2196V2600M845 2622V3362M845 3384V3778"/>
+				<rect class="caja caja-director" x="27" y="20" width="136" height="52" rx="8"/>
+				<text class="texto-titulo texto-titulo-director" x="95" y="38" text-anchor="middle" dominant-baseline="central">Director</text>
+				<text class="texto-secundario texto-secundario-director" x="95" y="56" text-anchor="middle" dominant-baseline="central">Decides</text>
+				<rect class="caja caja-misma-empresa" x="177" y="20" width="136" height="52" rx="8"/>
+				<text class="texto-titulo texto-titulo-misma-empresa" x="245" y="38" text-anchor="middle" dominant-baseline="central">Leader</text>
+				<text class="texto-secundario texto-secundario-misma-empresa" x="245" y="56" text-anchor="middle" dominant-baseline="central">Main thread</text>
+				<g><title>Preference: model and reasoning for this role.</title><circle class="bola-preferencia" cx="313" cy="20" r="9"/><text class="texto-preferencia" x="313" y="20" text-anchor="middle" dominant-baseline="central">1</text></g>
+				<rect class="caja caja-misma-empresa" x="327" y="20" width="136" height="52" rx="8"/>
+				<text class="texto-titulo texto-titulo-misma-empresa" x="395" y="38" text-anchor="middle" dominant-baseline="central">Implementer</text>
+				<text class="texto-secundario texto-secundario-misma-empresa" x="395" y="56" text-anchor="middle" dominant-baseline="central">One per Stage</text>
+				<g><title>Preference: model and reasoning for this role.</title><circle class="bola-preferencia" cx="463" cy="20" r="9"/><text class="texto-preferencia" x="463" y="20" text-anchor="middle" dominant-baseline="central">1</text></g>
+				<rect class="caja caja-neutra" x="477" y="20" width="136" height="52" rx="8"/>
+				<text class="texto-titulo" x="545" y="38" text-anchor="middle" dominant-baseline="central">Verifier</text>
+				<text class="texto-secundario" x="545" y="56" text-anchor="middle" dominant-baseline="central">Program, no AI</text>
+				<rect class="caja caja-otra-empresa" x="627" y="20" width="136" height="52" rx="8"/>
+				<text class="texto-titulo texto-titulo-otra-empresa" x="695" y="38" text-anchor="middle" dominant-baseline="central">Stage Reviewer</text>
+				<text class="texto-secundario texto-secundario-otra-empresa" x="695" y="56" text-anchor="middle" dominant-baseline="central">Other company</text>
+				<g><title>Preference: program, model, and reasoning for the Stage Reviewer, which may be from the same company if using a single subscription.</title><circle class="bola-preferencia" cx="763" cy="20" r="9"/><text class="texto-preferencia" x="763" y="20" text-anchor="middle" dominant-baseline="central">1</text></g>
+				<rect class="caja caja-otra-empresa" x="777" y="20" width="136" height="52" rx="8"/>
+				<text class="texto-titulo texto-titulo-otra-empresa" x="845" y="38" text-anchor="middle" dominant-baseline="central">Principal Reviewer</text>
+				<text class="texto-secundario texto-secundario-otra-empresa" x="845" y="56" text-anchor="middle" dominant-baseline="central">Other company</text>
+				<g><title>Preference: program, model, and reasoning for the Principal Reviewer, which may be from the same company if using a single subscription.</title><circle class="bola-preferencia" cx="913" cy="20" r="9"/><text class="texto-preferencia" x="913" y="20" text-anchor="middle" dominant-baseline="central">1</text></g>
+				<rect class="caja caja-neutra" x="20" y="88" width="900" height="22" rx="4"/> <!-- Plan: main plan and per-Stage plans, reviewed by the Plan Reviewer until approved by the Director. -->
+				<text class="texto-secundario" x="32" y="99" dominant-baseline="central">Plan the Step, with /do-step</text>
+				<text class="texto-secundario" x="170" y="134" text-anchor="middle">/do-step</text>
+				<line class="flecha" x1="99" y1="142" x2="241" y2="142" marker-end="url(#cabeza-paso)"/>
+				<rect class="marco-ciclo" x="20" y="154" width="900" height="274" rx="6"/> <!-- Plan loop: Leader writes or revises, Plan Reviewer looks for gaps up to its round cap, and Director approves or requests changes. -->
+				<text class="texto-secundario" x="470" y="172" text-anchor="middle">Until Director approval,</text>
+				<text class="texto-secundario" x="470" y="188" text-anchor="middle">with Principal Reviewer up to max rounds</text>
+				<g><title>Preference: max rounds for the Plan Reviewer. Default is 3.</title><circle class="bola-preferencia" cx="20" cy="154" r="9"/><text class="texto-preferencia" x="20" y="154" text-anchor="middle" dominant-baseline="central">6</text></g>
+				<rect class="caja caja-misma-empresa" x="155.5" y="210" width="179" height="48" rx="6"/>
+				<text class="texto-titulo texto-titulo-misma-empresa" x="245" y="226" text-anchor="middle" dominant-baseline="central">Writes the plans</text>
+				<text class="texto-secundario texto-secundario-misma-empresa" x="245" y="243" text-anchor="middle" dominant-baseline="central">main and per Stage</text>
+				<text class="texto-secundario" x="320" y="282" text-anchor="middle">Plan Reviewer</text>
+				<line class="flecha" x1="249" y1="290" x2="841" y2="290" marker-end="url(#cabeza-paso)"/>
+				<text class="texto-secundario" x="770" y="312" text-anchor="middle">Gaps</text>
+				<line class="flecha flecha-respuesta" x1="841" y1="320" x2="249" y2="320" marker-end="url(#cabeza-paso)"/>
+				<text class="texto-secundario" x="170" y="342" text-anchor="middle">Plan</text>
+				<line class="flecha" x1="241" y1="350" x2="99" y2="350" marker-end="url(#cabeza-paso)"/>
+				<rect class="caja caja-director" x="27" y="364" width="136" height="48" rx="6"/>
+				<text class="texto-titulo texto-titulo-director" x="95" y="380" text-anchor="middle" dominant-baseline="central">Approves</text>
+				<text class="texto-secundario texto-secundario-director" x="95" y="397" text-anchor="middle" dominant-baseline="central">or asks for edits</text>
+				<g><title>Preference: approve the plan. Enabled or disabled; enabled by default.</title><circle class="bola-preferencia" cx="163" cy="364" r="9"/><text class="texto-preferencia" x="163" y="364" text-anchor="middle" dominant-baseline="central">2</text></g>
+				<text class="texto-secundario" x="170" y="452" text-anchor="middle">Approved</text>
+				<line class="flecha" x1="99" y1="460" x2="241" y2="460" marker-end="url(#cabeza-paso)"/>
+				<rect class="caja caja-neutra" x="20" y="476" width="900" height="22" rx="4"/> <!-- Acceptance tests: bypass the Director by default and, once committed, stay protected until final cleanup. -->
+				<text class="texto-secundario" x="32" y="487" dominant-baseline="central">Acceptance tests (if any criterion is verifiable by a program)</text>
+				<rect class="marco-ciclo" x="20" y="512" width="900" height="188" rx="6"/> <!-- Test loop: Leader writes or fixes, verifies they fail, and Test Reviewer looks for gaps up to its round cap, without going through the Director. -->
+				<text class="texto-secundario" x="470" y="530" text-anchor="middle">Until no gaps remain,</text>
+				<text class="texto-secundario" x="470" y="546" text-anchor="middle">or max rounds</text>
+				<g><title>Preference: max rounds for the Test Reviewer. Default is 5.</title><circle class="bola-preferencia" cx="20" cy="512" r="9"/><text class="texto-preferencia" x="20" y="512" text-anchor="middle" dominant-baseline="central">6</text></g>
+				<rect class="caja caja-misma-empresa" x="151" y="568" width="188" height="48" rx="6"/> <!-- Leader writes acceptance tests and runs them: all must fail since nothing is implemented yet, and re-verifies after each fix. -->
+				<text class="texto-titulo texto-titulo-misma-empresa" x="245" y="584" text-anchor="middle" dominant-baseline="central">Writes the tests</text>
+				<text class="texto-secundario texto-secundario-misma-empresa" x="245" y="601" text-anchor="middle" dominant-baseline="central">and verifies they fail</text>
+				<text class="texto-secundario" x="320" y="640" text-anchor="middle">Test Reviewer</text>
+				<line class="flecha" x1="249" y1="648" x2="841" y2="648" marker-end="url(#cabeza-paso)"/>
+				<text class="texto-secundario" x="770" y="670" text-anchor="middle">Gaps</text>
+				<line class="flecha flecha-respuesta" x1="841" y1="678" x2="249" y2="678" marker-end="url(#cabeza-paso)"/>
+				<rect class="caja caja-misma-empresa" x="148" y="724" width="194" height="48" rx="6"/>
+				<text class="texto-titulo texto-titulo-misma-empresa" x="245" y="740" text-anchor="middle" dominant-baseline="central">Commits them</text>
+				<text class="texto-secundario texto-secundario-misma-empresa" x="245" y="757" text-anchor="middle" dominant-baseline="central">on the integration branch</text>
+				<rect class="caja caja-director caja-desactivada" x="47" y="724" width="96" height="48" rx="6"/> <!-- Stop disabled by default: when enabled, the Director reviews the list of acceptance tests before they are committed. -->
+				<text class="texto-titulo texto-titulo-director" x="95" y="740" text-anchor="middle" dominant-baseline="central">Reviews</text>
+				<text class="texto-secundario texto-secundario-director" x="95" y="757" text-anchor="middle" dominant-baseline="central">the tests</text>
+				<g><title>Preference: review tests. Enabled or disabled; disabled by default.</title><circle class="bola-preferencia" cx="47" cy="724" r="9"/><text class="texto-preferencia" x="47" y="724" text-anchor="middle" dominant-baseline="central">3</text></g>
+				<rect class="caja caja-neutra" x="20" y="790" width="900" height="22" rx="4"/> <!-- Before Stages: Leader runs the Full Verifier on the main branch and, if it already fails, notifies the Director before continuing. -->
+				<text class="texto-secundario" x="32" y="801" dominant-baseline="central">Before starting, verify the main branch (if the Verifier already exists)</text>
+				<text class="texto-secundario" x="320" y="836" text-anchor="middle">Runs full</text>
+				<line class="flecha" x1="249" y1="844" x2="541" y2="844" marker-end="url(#cabeza-paso)"/>
+				<text class="texto-secundario" x="470" y="866" text-anchor="middle">Passes</text>
+				<line class="flecha flecha-respuesta" x1="541" y1="874" x2="249" y2="874" marker-end="url(#cabeza-paso)"/>
+				<rect class="caja caja-neutra" x="20" y="890" width="900" height="22" rx="4"/> <!-- Per-Stage implementation and review: each Stage is coded by an Implementer in its own branch and worktree. -->
+				<text class="texto-secundario" x="32" y="901" dominant-baseline="central">Each Stage, in parallel or in series, in its own branch and worktree</text>
+				<text class="texto-secundario" x="320" y="936" text-anchor="middle">Stage and its plan</text>
+				<line class="flecha" x1="249" y1="944" x2="391" y2="944" marker-end="url(#cabeza-paso)"/>
+				<rect class="caja caja-misma-empresa" x="305.5" y="958" width="179" height="48" rx="6"/> <!-- While coding, the Implementer runs linter auto-fix and only focused tests, with UI tests in Chromium only. The Verifier runs the same linter in check-only mode. -->
+				<text class="texto-titulo texto-titulo-misma-empresa" x="395" y="974" text-anchor="middle" dominant-baseline="central">Codes</text>
+				<text class="texto-secundario texto-secundario-misma-empresa" x="395" y="991" text-anchor="middle" dominant-baseline="central">with linter auto-fix</text>
+				<rect class="caja caja-misma-empresa" x="305.5" y="1022" width="179" height="48" rx="6"/> <!-- Using Playwright scripts that save screenshots if the Stage has a web UI, and the worktree's log file when something fails. -->
+				<text class="texto-titulo texto-titulo-misma-empresa" x="395" y="1038" text-anchor="middle" dominant-baseline="central">Inspects the app</text>
+				<text class="texto-secundario texto-secundario-misma-empresa" x="395" y="1055" text-anchor="middle" dominant-baseline="central">screenshots and logs</text>
+				<rect class="marco-ciclo" x="320" y="1084" width="300" height="116" rx="6"/> <!-- Once the Stage is ready, the Implementer runs the Light Verifier and fixes until it passes, capped at 10 rounds. -->
+				<text class="texto-secundario" x="470" y="1102" text-anchor="middle">Until it passes,</text>
+				<text class="texto-secundario" x="470" y="1118" text-anchor="middle">or 10 rounds</text>
+				<text class="texto-secundario" x="470" y="1148" text-anchor="middle">Runs</text>
+				<line class="flecha" x1="399" y1="1156" x2="541" y2="1156" marker-end="url(#cabeza-paso)"/>
+				<text class="texto-secundario" x="470" y="1178" text-anchor="middle">Pass or fail</text>
+				<line class="flecha flecha-respuesta" x1="541" y1="1186" x2="399" y2="1186" marker-end="url(#cabeza-paso)"/>
+				<rect class="caja caja-misma-empresa" x="300" y="1216" width="190" height="48" rx="6"/> <!-- After passing the Light Verifier, the Implementer commits on its branch, and commits again on each round with the Stage Reviewer, which reviews commits against the integration branch. -->
+				<text class="texto-titulo texto-titulo-misma-empresa" x="395" y="1232" text-anchor="middle" dominant-baseline="central">Commits on its branch</text>
+				<text class="texto-secundario texto-secundario-misma-empresa" x="395" y="1249" text-anchor="middle" dominant-baseline="central">on each round</text>
+				<rect class="marco-ciclo" x="320" y="1278" width="450" height="180" rx="6"/> <!-- Loop with the Stage Reviewer: fixes or argues until approved or the retry cap is reached. -->
+				<text class="texto-secundario" x="470" y="1296" text-anchor="middle">Until approved</text>
+				<text class="texto-secundario" x="470" y="1312" text-anchor="middle">or max rounds</text>
+				<g><title>Preference: max rounds for the Stage Reviewer. Default is 3.</title><circle class="bola-preferencia" cx="320" cy="1278" r="9"/><text class="texto-preferencia" x="320" y="1278" text-anchor="middle" dominant-baseline="central">6</text></g>
+				<text class="texto-secundario" x="470" y="1342" text-anchor="middle">Reviews the Stage</text>
+				<line class="flecha" x1="399" y1="1350" x2="691" y2="1350" marker-end="url(#cabeza-paso)"/>
+				<text class="texto-secundario" x="620" y="1372" text-anchor="middle">Findings</text>
+				<line class="flecha flecha-respuesta" x1="691" y1="1380" x2="399" y2="1380" marker-end="url(#cabeza-paso)"/>
+				<rect class="caja caja-misma-empresa" x="341.5" y="1394" width="107" height="48" rx="6"/>
+				<text class="texto-titulo texto-titulo-misma-empresa" x="395" y="1410" text-anchor="middle" dominant-baseline="central">Fixes</text>
+				<text class="texto-secundario texto-secundario-misma-empresa" x="395" y="1427" text-anchor="middle" dominant-baseline="central">or pushes back</text>
+				<rect class="marco-ciclo" x="20" y="1472" width="450" height="176" rx="6"/> <!-- Only if the Stage needs a Director decision: it pauses, the question is recorded in the plan, and other Stages keep going. -->
+				<text class="texto-secundario" x="320" y="1490" text-anchor="middle">Only if it needs a</text>
+				<text class="texto-secundario" x="320" y="1506" text-anchor="middle">Director decision</text>
+				<text class="texto-secundario" x="320" y="1536" text-anchor="middle">Question</text>
+				<line class="flecha" x1="391" y1="1544" x2="249" y2="1544" marker-end="url(#cabeza-paso)"/>
+				<text class="texto-secundario" x="170" y="1566" text-anchor="middle">Question</text>
+				<line class="flecha" x1="241" y1="1574" x2="99" y2="1574" marker-end="url(#cabeza-paso)"/>
+				<text class="texto-secundario" x="170" y="1596" text-anchor="middle">Answer</text>
+				<line class="flecha flecha-respuesta" x1="99" y1="1604" x2="241" y2="1604" marker-end="url(#cabeza-paso)"/>
+				<text class="texto-secundario" x="320" y="1626" text-anchor="middle">Answer</text>
+				<line class="flecha flecha-respuesta" x1="249" y1="1634" x2="391" y2="1634" marker-end="url(#cabeza-paso)"/>
+				<text class="texto-secundario" x="320" y="1672" text-anchor="middle">Stage ready</text>
+				<line class="flecha" x1="391" y1="1680" x2="249" y2="1680" marker-end="url(#cabeza-paso)"/>
+				<rect class="caja caja-neutra" x="20" y="1696" width="900" height="22" rx="4"/> <!-- Integrated review (gate): Leader re-runs Light Verifier, runs twin tests if enabled, Gate Reviewer reviews the Stage, and after merging, Light Verifier runs on the integration branch. -->
+				<text class="texto-secundario" x="32" y="1707" dominant-baseline="central">Gate for each Stage</text>
+				<rect class="marco-ciclo" x="140" y="1732" width="780" height="302" rx="6"/> <!-- Gate loop: Light Verifier, twin tests, Gate Reviewer, and if there are findings, the Leader fixes them directly in the Stage worktree or argues them with the reviewer. -->
+				<text class="texto-secundario" x="470" y="1750" text-anchor="middle">Until cleared</text>
+				<text class="texto-secundario" x="470" y="1766" text-anchor="middle">or max rounds</text>
+				<g><title>Preference: max rounds for the Gate Reviewer. Default is 3.</title><circle class="bola-preferencia" cx="140" cy="1732" r="9"/><text class="texto-preferencia" x="140" y="1732" text-anchor="middle" dominant-baseline="central">6</text></g>
+				<text class="texto-secundario" x="320" y="1796" text-anchor="middle">Runs Stage</text>
+				<line class="flecha" x1="249" y1="1804" x2="541" y2="1804" marker-end="url(#cabeza-paso)"/>
+				<text class="texto-secundario" x="470" y="1826" text-anchor="middle">Passes</text>
+				<line class="flecha flecha-respuesta" x1="541" y1="1834" x2="249" y2="1834" marker-end="url(#cabeza-paso)"/>
+				<rect class="caja caja-misma-empresa" x="165" y="1848" width="160" height="48" rx="6"/> <!-- Twin tests: without reading the Stage code, the Leader writes each acceptance test with different data of the same kind, runs them, and deletes them before merging. If any fails, the code cheated or fell short, and the Leader fixes it. -->
+				<text class="texto-titulo texto-titulo-misma-empresa" x="245" y="1864" text-anchor="middle" dominant-baseline="central">Runs twin tests</text>
+				<text class="texto-secundario texto-secundario-misma-empresa" x="245" y="1881" text-anchor="middle" dominant-baseline="central">with different data</text>
+				<g><title>Preference: twin tests. Enabled or disabled; enabled by default.</title><circle class="bola-preferencia" cx="165" cy="1848" r="9"/><text class="texto-preferencia" x="165" y="1848" text-anchor="middle" dominant-baseline="central">7</text></g>
+				<text class="texto-secundario" x="320" y="1918" text-anchor="middle">Gate Reviewer</text>
+				<line class="flecha" x1="249" y1="1926" x2="841" y2="1926" marker-end="url(#cabeza-paso)"/>
+				<text class="texto-secundario" x="770" y="1948" text-anchor="middle">Findings</text>
+				<line class="flecha flecha-respuesta" x1="841" y1="1956" x2="249" y2="1956" marker-end="url(#cabeza-paso)"/>
+				<rect class="caja caja-misma-empresa" x="180" y="1970" width="130" height="48" rx="6"/>
+				<text class="texto-titulo texto-titulo-misma-empresa" x="245" y="1986" text-anchor="middle" dominant-baseline="central">Fixes</text>
+				<text class="texto-secundario texto-secundario-misma-empresa" x="245" y="2003" text-anchor="middle" dominant-baseline="central">the findings</text>
+				<rect class="caja caja-misma-empresa" x="155.5" y="2048" width="179" height="48" rx="6"/>
+				<text class="texto-titulo texto-titulo-misma-empresa" x="245" y="2064" text-anchor="middle" dominant-baseline="central">Merges</text>
+				<text class="texto-secundario texto-secundario-misma-empresa" x="245" y="2081" text-anchor="middle" dominant-baseline="central">and resolves conflicts</text>
+				<rect class="caja caja-director caja-desactivada" x="47" y="2048" width="96" height="48" rx="6"/> <!-- Stop disabled by default: when enabled, the Director reviews a short summary of each Stage before it merges. -->
+				<text class="texto-titulo texto-titulo-director" x="95" y="2064" text-anchor="middle" dominant-baseline="central">Reviews</text>
+				<text class="texto-secundario texto-secundario-director" x="95" y="2081" text-anchor="middle" dominant-baseline="central">the Stage</text>
+				<g><title>Preference: review each Stage before merging. Enabled or disabled; disabled by default.</title><circle class="bola-preferencia" cx="47" cy="2048" r="9"/><text class="texto-preferencia" x="47" y="2048" text-anchor="middle" dominant-baseline="central">4</text></g>
+				<text class="texto-secundario" x="320" y="2120" text-anchor="middle">Runs integration</text>
+				<line class="flecha" x1="249" y1="2128" x2="541" y2="2128" marker-end="url(#cabeza-paso)"/>
+				<text class="texto-secundario" x="470" y="2150" text-anchor="middle">Passes</text>
+				<line class="flecha flecha-respuesta" x1="541" y1="2158" x2="249" y2="2158" marker-end="url(#cabeza-paso)"/>
+				<rect class="caja caja-neutra" x="20" y="2174" width="900" height="22" rx="4"/> <!-- Integrated review (whole Step): with all Stages merged, Full Verifier and blind review of the whole set by the Final Reviewer, without the plan or requirements. -->
+				<text class="texto-secundario" x="32" y="2185" dominant-baseline="central">Integration, with all Stages merged</text>
+				<text class="texto-secundario" x="320" y="2220" text-anchor="middle">Runs full</text> <!-- With all Stages merged, the Full Verifier runs before the Final Reviewer. -->
+				<line class="flecha" x1="249" y1="2228" x2="541" y2="2228" marker-end="url(#cabeza-paso)"/>
+				<text class="texto-secundario" x="470" y="2250" text-anchor="middle">Passes</text>
+				<line class="flecha flecha-respuesta" x1="541" y1="2258" x2="249" y2="2258" marker-end="url(#cabeza-paso)"/>
+				<rect class="marco-ciclo" x="140" y="2274" width="780" height="310" rx="6"/> <!-- Final Reviewer loop: reviews blind and, if blockers appear, the Leader dismisses intentional choices, fixes or argues the rest while rounds remain, and runs the Light Verifier after each fix. -->
+				<text class="texto-secundario" x="470" y="2292" text-anchor="middle">Until no defects</text>
+				<text class="texto-secundario" x="470" y="2308" text-anchor="middle">remain, or max rounds</text>
+				<g><title>Preference: max rounds for the Final Reviewer. Default is 5.</title><circle class="bola-preferencia" cx="140" cy="2274" r="9"/><text class="texto-preferencia" x="140" y="2274" text-anchor="middle" dominant-baseline="central">6</text></g>
+				<text class="texto-secundario" x="320" y="2338" text-anchor="middle">Final Reviewer, blind</text>
+				<line class="flecha" x1="249" y1="2346" x2="841" y2="2346" marker-end="url(#cabeza-paso)"/>
+				<text class="texto-secundario" x="770" y="2368" text-anchor="middle">Defects and suggestions</text>
+				<line class="flecha flecha-respuesta" x1="841" y1="2376" x2="249" y2="2376" marker-end="url(#cabeza-paso)"/>
+				<rect class="caja caja-misma-empresa" x="152" y="2390" width="186" height="62" rx="6"/>
+				<text class="texto-titulo texto-titulo-misma-empresa" x="245" y="2406" text-anchor="middle" dominant-baseline="central">Filters findings</text>
+				<text class="texto-secundario texto-secundario-misma-empresa" x="245" y="2423" text-anchor="middle" dominant-baseline="central">dismisses planned choices</text>
+				<text class="texto-secundario texto-secundario-misma-empresa" x="245" y="2439" text-anchor="middle" dominant-baseline="central">argues disagreements</text>
+				<rect class="caja caja-misma-empresa" x="180" y="2466" width="130" height="48" rx="6"/>
+				<text class="texto-titulo texto-titulo-misma-empresa" x="245" y="2482" text-anchor="middle" dominant-baseline="central">Fixes</text>
+				<text class="texto-secundario texto-secundario-misma-empresa" x="245" y="2499" text-anchor="middle" dominant-baseline="central">the rest</text>
+				<text class="texto-secundario" x="320" y="2530" text-anchor="middle">Runs</text>
+				<line class="flecha" x1="249" y1="2538" x2="541" y2="2538" marker-end="url(#cabeza-paso)"/>
+				<text class="texto-secundario" x="470" y="2560" text-anchor="middle">Passes</text>
+				<line class="flecha flecha-respuesta" x1="541" y1="2568" x2="249" y2="2568" marker-end="url(#cabeza-paso)"/>
+				<rect class="caja caja-neutra" x="20" y="2600" width="900" height="22" rx="4"/> <!-- Finish: test cleanup with /clean-tests ending with Full Verifier, summary with what the Director needs to review and decide, its Metrics.csv row and code view, unstaged merge to main with Step files in History/, followed by Full Verifier in main folder, and fixes the Director includes one by one. -->
+				<text class="texto-secundario" x="32" y="2611" dominant-baseline="central">Finish</text>
+				<rect class="caja caja-misma-empresa" x="152" y="2638" width="186" height="48" rx="6"/> <!-- Once code is complete, the Leader cleans tests added or changed by the Step using /clean-tests, including acceptance tests: keeps never-delete tests, deletes always-delete tests, decides gray-area ones by protection vs. cost, and organizes remaining tests by class and topic. Afterward runs Full Verifier, since cleanup can touch any test, including heavy and UI tests. -->
+				<text class="texto-titulo texto-titulo-misma-empresa" x="245" y="2654" text-anchor="middle" dominant-baseline="central">Cleans tests</text>
+				<text class="texto-secundario texto-secundario-misma-empresa" x="245" y="2671" text-anchor="middle" dominant-baseline="central">with /clean-tests</text>
+				<text class="texto-secundario" x="320" y="2710" text-anchor="middle">Runs full</text>
+				<line class="flecha" x1="249" y1="2718" x2="541" y2="2718" marker-end="url(#cabeza-paso)"/>
+				<text class="texto-secundario" x="470" y="2740" text-anchor="middle">Passes</text>
+				<line class="flecha flecha-respuesta" x1="541" y1="2748" x2="249" y2="2748" marker-end="url(#cabeza-paso)"/>
+				<rect class="caja caja-misma-empresa" x="150" y="2762" width="190" height="48" rx="6"/> <!-- The summary shows only what the Director needs to review and decide, omitting empty sections: what was built, decisions and changes vs. plan, brief review status, brief test cleanup, figures, and open decisions. -->
+				<text class="texto-titulo texto-titulo-misma-empresa" x="245" y="2778" text-anchor="middle" dominant-baseline="central">Writes the summary</text>
+				<text class="texto-secundario texto-secundario-misma-empresa" x="245" y="2795" text-anchor="middle" dominant-baseline="central">and the Metrics.csv row</text>
+				<rect class="caja caja-misma-empresa" x="168" y="2826" width="154" height="48" rx="6"/> <!-- Code View.html, for the Director only: two Mermaid diagrams, where each piece lives and what the system decides, with a decision flowchart for each new or changed business rule. -->
+				<text class="texto-titulo texto-titulo-misma-empresa" x="245" y="2842" text-anchor="middle" dominant-baseline="central">Draws code view</text>
+				<text class="texto-secundario texto-secundario-misma-empresa" x="245" y="2859" text-anchor="middle" dominant-baseline="central">of what changed</text>
+				<rect class="caja caja-misma-empresa" x="144" y="2890" width="202" height="48" rx="6"/> <!-- The Leader merges without asking the Director, because nothing is committed: the Director reviews everything on main before committing. -->
+				<text class="texto-titulo texto-titulo-misma-empresa" x="245" y="2906" text-anchor="middle" dominant-baseline="central">To main branch</text>
+				<text class="texto-secundario texto-secundario-misma-empresa" x="245" y="2923" text-anchor="middle" dominant-baseline="central">unstaged, with History/</text>
+				<text class="texto-secundario" x="320" y="2962" text-anchor="middle">Runs full</text> <!-- After merging, the Leader runs the Full Verifier in the main folder, because two passing branches do not prove their combination passes. -->
+				<line class="flecha" x1="249" y1="2970" x2="541" y2="2970" marker-end="url(#cabeza-paso)"/>
+				<text class="texto-secundario" x="470" y="2992" text-anchor="middle">Passes</text>
+				<line class="flecha flecha-respuesta" x1="541" y1="3000" x2="249" y2="3000" marker-end="url(#cabeza-paso)"/>
+				<text class="texto-secundario" x="170" y="3022" text-anchor="middle">Summary, view, and merge</text> <!-- When done, the Leader only links the summary and code view to the Director without repeating the summary in chat, and reports the merge. -->
+				<line class="flecha" x1="241" y1="3030" x2="99" y2="3030" marker-end="url(#cabeza-paso)"/>
+				<rect class="caja caja-director" x="45" y="3044" width="100" height="48" rx="6"/>
+				<text class="texto-titulo texto-titulo-director" x="95" y="3060" text-anchor="middle" dominant-baseline="central">Reviews</text>
+				<text class="texto-secundario texto-secundario-director" x="95" y="3077" text-anchor="middle" dominant-baseline="central">and approves</text>
+				<text class="texto-secundario" x="170" y="3116" text-anchor="middle">Chosen ones</text>
+				<line class="flecha" x1="99" y1="3124" x2="241" y2="3124" marker-end="url(#cabeza-paso)"/>
+				<rect class="caja caja-misma-empresa" x="144.5" y="3138" width="201" height="48" rx="6"/>
+				<text class="texto-titulo texto-titulo-misma-empresa" x="245" y="3154" text-anchor="middle" dominant-baseline="central">Includes one by one</text>
+				<text class="texto-secundario texto-secundario-misma-empresa" x="245" y="3171" text-anchor="middle" dominant-baseline="central">with /include-idea</text>
+				<rect class="caja caja-director" x="27" y="3232" width="136" height="48" rx="6"/>
+				<text class="texto-titulo texto-titulo-director" x="95" y="3248" text-anchor="middle" dominant-baseline="central">Stages</text>
+				<text class="texto-secundario texto-secundario-director" x="95" y="3265" text-anchor="middle" dominant-baseline="central">what is approved</text>
+				<rect class="caja caja-director" x="20" y="3296" width="150" height="48" rx="6"/>
+				<text class="texto-titulo texto-titulo-director" x="95" y="3312" text-anchor="middle" dominant-baseline="central">Commits, pushes,</text>
+				<text class="texto-secundario texto-secundario-director" x="95" y="3329" text-anchor="middle" dominant-baseline="central">and deploys</text>
+				<g><title>Preference: approve before pushing. Always enabled: cannot be turned off.</title><circle class="bola-preferencia" cx="170" cy="3296" r="9"/><text class="texto-preferencia" x="170" y="3296" text-anchor="middle" dominant-baseline="central">5</text></g>
+				<rect class="caja caja-neutra" x="20" y="3362" width="900" height="22" rx="4"/> <!-- Feedback and closing: snags become adjustments, and the Leader checks that Bases still describe the code, moves the entry from Pending Steps.md to the top of Completed Steps.md with the date, and deletes worktrees and branches (reviewer responses stay in History/). -->
+				<text class="texto-secundario" x="32" y="3373" dominant-baseline="central">Give feedback and close the Step</text>
+				<text class="texto-secundario" x="170" y="3408" text-anchor="middle">Feedback</text>
+				<line class="flecha" x1="99" y1="3416" x2="241" y2="3416" marker-end="url(#cabeza-paso)"/>
+				<rect class="caja caja-misma-empresa" x="144.5" y="3430" width="201" height="48" rx="6"/>
+				<text class="texto-titulo texto-titulo-misma-empresa" x="245" y="3446" text-anchor="middle" dominant-baseline="central">Proposes tweaks</text>
+				<text class="texto-secundario texto-secundario-misma-empresa" x="245" y="3463" text-anchor="middle" dominant-baseline="central">and Verifier rules</text>
+				<text class="texto-secundario" x="170" y="3502" text-anchor="middle">Proposals</text>
+				<line class="flecha flecha-respuesta" x1="241" y1="3510" x2="99" y2="3510" marker-end="url(#cabeza-paso)"/>
+				<rect class="caja caja-director" x="34" y="3524" width="122" height="48" rx="6"/>
+				<text class="texto-titulo texto-titulo-director" x="95" y="3540" text-anchor="middle" dominant-baseline="central">Decides</text>
+				<text class="texto-secundario texto-secundario-director" x="95" y="3557" text-anchor="middle" dominant-baseline="central">what to add</text>
+				<rect class="caja caja-misma-empresa" x="134.5" y="3588" width="221" height="48" rx="6"/>
+				<text class="texto-titulo texto-titulo-misma-empresa" x="245" y="3604" text-anchor="middle" dominant-baseline="central">Checks Bases</text>
+				<text class="texto-secundario texto-secundario-misma-empresa" x="245" y="3621" text-anchor="middle" dominant-baseline="central">against the code</text>
+				<rect class="caja caja-misma-empresa" x="125" y="3652" width="240" height="48" rx="6"/>
+				<text class="texto-titulo texto-titulo-misma-empresa" x="245" y="3668" text-anchor="middle" dominant-baseline="central">Moves Step to Completed</text>
+				<text class="texto-secundario texto-secundario-misma-empresa" x="245" y="3685" text-anchor="middle" dominant-baseline="central">at top, if no confirmations remain</text>
+				<rect class="caja caja-misma-empresa" x="145" y="3716" width="200" height="48" rx="6"/>
+				<text class="texto-titulo texto-titulo-misma-empresa" x="245" y="3732" text-anchor="middle" dominant-baseline="central">Deletes temp files</text>
+				<text class="texto-secundario texto-secundario-misma-empresa" x="245" y="3749" text-anchor="middle" dominant-baseline="central">worktrees and branches</text>
+				<text class="texto-secundario" x="470" y="3804" text-anchor="middle">In the first Step with code, the plan creates the Verifier, logs, and worktree commands, and fills in the AGENTS.md subsections.</text> <!-- Notes for what does not fit on the arrows: what happens on failure and occasional cases. -->
+				<text class="texto-secundario" x="470" y="3826" text-anchor="middle">While the Step runs, the Director does not touch the main branch or put the computer to sleep. To follow it from a phone, enable remote control.</text>
+				<text class="texto-secundario" x="470" y="3848" text-anchor="middle">When the project accumulates too many tests, the Director runs /clean-tests across the whole project.</text>
+				<text class="texto-secundario" x="470" y="3870" text-anchor="middle">↻ If the main branch has uncommitted changes, the Leader notifies the Director and does not start.</text>
+				<text class="texto-secundario" x="470" y="3892" text-anchor="middle">↻ If the Step does not meet the Glossary definition, the Leader stops and proposes fixing it with /create-step.</text>
+				<text class="texto-secundario" x="470" y="3914" text-anchor="middle">↻ If the Step has "To be defined" items, the Leader resolves them with the Director via /include-idea before writing the plans.</text>
+				<text class="texto-secundario" x="470" y="3936" text-anchor="middle">↻ If Bases is missing, or (except in the first Step with code of a project or subproject) the Verifier (two modes), setup, or start is missing, the Leader stops and notifies.</text>
+				<text class="texto-secundario" x="470" y="3958" text-anchor="middle">↻ If an acceptance test needs a browser or other program the Verifier does not run, the Leader asks the Director to add it.</text>
+				<text class="texto-secundario" x="470" y="3980" text-anchor="middle">↻ If a Stage altered a protected file without permission (tests or Verifier), the Leader reverts the change, halts the Step, and notifies the Director.</text>
+				<text class="texto-secundario" x="470" y="4002" text-anchor="middle">↻ If the main branch already fails before starting, the Leader notifies the Director before continuing.</text>
+				<text class="texto-secundario" x="470" y="4024" text-anchor="middle">↻ If the project does not have logging yet, the Implementer notifies the Leader, who passes it to the Director.</text>
+				<text class="texto-secundario" x="470" y="4046" text-anchor="middle">↻ If something fails at the gate or during integration, the Leader fixes it directly.</text>
+				<text class="texto-secundario" x="470" y="4068" text-anchor="middle">↻ On reaching a reviewer's cap, open items go to the summary (and the active stop, if any) and the Step continues, except for the Verifier: there it notifies.</text>
+				<text class="texto-secundario" x="470" y="4090" text-anchor="middle">↻ If a reviewer runs out of quota, the Leader retries at the time shown in its message, or notifies the Director if the wait exceeds 12 hours.</text>
+				<text class="texto-secundario" x="470" y="4112" text-anchor="middle">↻ If Bases needs a fix or a tweak touches design, it enters through /include-idea.</text>
+				<text class="texto-secundario" x="470" y="4134" text-anchor="middle">↻ If after merging the Director requests fixes before committing, the Leader makes them there and re-runs the Full Verifier and Final Reviewer.</text>
+				<text class="texto-secundario" x="470" y="4156" text-anchor="middle">The Leader can request Computer Use to inspect desktop applications.</text>
+				<rect class="caja caja-director" x="213" y="4186" width="12" height="12" rx="2"/> <!-- Color legend for the actors in this diagram. -->
+				<text class="texto-secundario" x="231" y="4192" dominant-baseline="central">Director</text>
+				<rect class="caja caja-misma-empresa" x="298" y="4186" width="12" height="12" rx="2"/>
+				<text class="texto-secundario" x="316" y="4192" dominant-baseline="central">Leader's company</text>
+				<rect class="caja caja-otra-empresa" x="491" y="4186" width="12" height="12" rx="2"/>
+				<text class="texto-secundario" x="509" y="4192" dominant-baseline="central">Other company</text>
+				<rect class="caja caja-neutra" x="618" y="4186" width="12" height="12" rx="2"/>
+				<text class="texto-secundario" x="636" y="4192" dominant-baseline="central">Verifier, no AI</text>
+				<circle class="bola-preferencia" cx="260" cy="4214" r="6"/> <!-- Second legend row: what is configured in preferences. -->
+				<text class="texto-secundario" x="272" y="4214" dominant-baseline="central">Configured in preferences</text>
+				<rect class="caja caja-director caja-desactivada" x="444" y="4208" width="12" height="12" rx="2"/>
+				<text class="texto-secundario" x="462" y="4214" dominant-baseline="central">Stop disabled by default</text>
+			</svg>
+			<p>Numbered badges mark what the Director configures in their preferences, in <code>~/.agentic-work/Preferences.json</code>, and dashed boxes mark stops disabled by default:</p>
+			<ol>
+				<li>Model and reasoning for each role: Leader, Implementer, Stage Reviewer, and Principal Reviewer. Both reviewers come from the other company, or from the same program when using a single subscription.</li>
+				<li>Approve plan: Enabled or disabled. Enabled by default.</li>
+				<li>Review tests: Enabled or disabled. Disabled by default.</li>
+				<li>Review each Stage before merging: Enabled or disabled. Disabled by default.</li>
+				<li>Approve before pushing: Always enabled. Cannot be turned off.</li>
+				<li>Max rounds for each reviewer: How many times it re-reviews while still finding blockers. Default is 3, except for the Test Reviewer and Final Reviewer, where it is 5.</li>
+				<li>Twin tests: Enabled or disabled. Enabled by default.</li>
+			</ol>
+		</section>
+	</main>
+</body>
+</html>
