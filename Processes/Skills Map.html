@@ -376,6 +376,7 @@
 					<tr><td><code>audit-bases</code></td><td><code>include-idea</code></td><td>For the answers the Director wants to include.</td></tr>
 					<tr><td><code>audit-work-vs-bases</code></td><td><code>include-idea</code>, and then <code>do-change</code></td><td>For each difference the Director decides to fix.</td></tr>
 					<tr><td><code>explore-brand</code></td><td><code>include-idea</code>, <code>explore-logo</code>, and <code>explore-web-design</code></td><td>At the end, with the chosen brand.</td></tr>
+					<tr><td><code>explore-logo</code></td><td><code>explore-brand</code> and, at the end, <code>include-idea</code></td><td>First if the project has no brand, and at the end with the chosen logo.</td></tr>
 					<tr><td><code>explore-web-design</code></td><td><code>explore-brand</code>, and at the end <code>include-idea</code> and <code>create-step</code></td><td>First if the project has no brand, at the end with the chosen option, and <code>create-step</code> to turn applying it to the site into Steps.</td></tr>
 				</tbody>
 			</table>
@@ -398,7 +399,7 @@
 					<tr><td>Verifier, in integrated review</td><td><code>do-step</code></td><td>3 rounds, then notifies</td></tr>
 					<tr><td>Verifier, after cleaning</td><td><code>clean-tests</code></td><td>No number: if cleanup breaks it, fix or undo</td></tr>
 					<tr><td>Plan revisions</td><td><code>do-step</code> and <code>do-change</code></td><td>The Director, if the <code>ApprovePlan</code> stop is enabled</td></tr>
-					<tr><td>Design rounds</td><td><code>explore-brand</code> and <code>explore-web-design</code></td><td>The Director, when choosing</td></tr>
+					<tr><td>Design rounds</td><td><code>explore-brand</code>, <code>explore-logo</code>, and <code>explore-web-design</code></td><td>The Director, when choosing</td></tr>
 				</tbody>
 			</table>
 		</section>

@@ -2,7 +2,7 @@
 
 For small work in a software project that can be verified at a glance (a piece of copy, a style, a value, a name, or a few lines of code), use `/do-tweak`, in a single session and directly on the main branch. It also activates implicitly when the Director asks to change code in a normal conversation without invoking another skill (per `Templates/Project Agents.md`), so no ad-hoc change goes out without checking its boundary or running the Light Verifier.
 
-Its diagram is `Do Tweak.html`. Each Tweak covers a single area, and the software operational procedure is in [skills/do-tweak/SKILL.md](../skills/do-tweak/SKILL.md) and [skills/do-tweak/Software.md](../skills/do-tweak/Software.md). By default, when invoked explicitly by the Director, it requires no unstaged changes so the Tweak can be reviewed in isolation. In implicit mode it works on top of current changes so tweaks can be chained in conversation without staging the first one.
+Its diagram is `Do Tweak.html`. Each Tweak covers a single area, and the software operational procedure is in [skills/do-tweak/SKILL.md](../skills/do-tweak/SKILL.md) and [skills/do-tweak/Software.md](../skills/do-tweak/Software.md). It always works on the main branch and, if there are already unstaged or staged changes, it does not touch them or alter anything outside the Tweak, both on explicit invocation and in implicit mode.
 
 ## Why it skips almost everything
 
