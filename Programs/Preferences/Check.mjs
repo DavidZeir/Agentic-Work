@@ -10,7 +10,7 @@ const Programs = ReadJson(path.join(Folder, 'Models.json'), 'Models.json has pro
 const Roles = ['Leader', 'Implementer', 'StageReviewer', 'PrincipalReviewer']; // The four roles in each program section.
 const RolesWithProgram = ['StageReviewer', 'PrincipalReviewer']; // Reviewers also specify their program because they are invoked from the terminal and can belong to any provider: if they match their section's program, there is no external reviewer.
 const Stops = ['ReviewTests', 'ApprovePlan', 'ReviewEachStage', 'ApproveBeforePush']; // Director stops in the workflow. All can be disabled except ApproveBeforePush.
-const MaxRounds = ['PlanReviewer', 'TestReviewer', 'StageReviewer', 'GateReviewer', 'FinalReviewer', 'ReviewAndFix']; // Maximum review rounds for each reviewer and for review-and-fix.
+const MaxRounds = ['PlanReviewer', 'TestReviewer', 'StageReviewer', 'FinalReviewer', 'ReviewAndFix']; // Maximum review rounds for each reviewer and for review-and-fix.
 const Args = ParseArgs(process.argv.slice(2));
 const PreferencesPath = Args.file ??
 	(Args.integrated ? path.join(Root, 'Local', 'Preferences.json') : path.join(os.homedir(), '.agentic-work', 'Preferences.json')); // Defaults to ~/.agentic-work/Preferences.json (skill package). --integrated reads Local/Preferences.json and --file checks another copy.
@@ -188,7 +188,7 @@ function CheckStops(stops) { // Checks that all four stops are booleans and that
 }
 
 
-function CheckMaxRounds(rounds) { // Checks that all six max-round limits are integers >= 1 so no review is accidentally disabled with 0.
+function CheckMaxRounds(rounds) { // Checks each key in MaxRounds, requiring an integer >= 1 so no review is accidentally disabled with 0.
 
 	if (CheckKeys(rounds, MaxRounds, 'MaxRounds')) {
 

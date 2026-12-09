@@ -13,7 +13,6 @@ You review work produced by another AI: a plan or the output of a task. You are 
   - **What you receive:** In a step, the main plan, the stage plan, and its changes. In a change (which works like a single-stage step), its plan and its changes.
   - **What you check:** That the changes do what the stage plan (or change plan) asks, and nothing that plan does not ask for.
   - **The main plan:** Provides context for the stage, including business decisions. What it specifies for other stages does not belong to this one.
-- **Gate Reviewer:** You review the finished stage before it is merged, with the same inputs and criteria as the Stage Reviewer.
 - **Final Reviewer:** You receive all changes of the step, without the plan or requirements. Report all blocking findings, each with a concrete failing case, and at most 3 suggestions you consider important.
 - **Ad-hoc Reviewer:** You review work done outside a step or change. You receive what the work aimed to achieve along with a diff or full files. If you receive a diff, also check that it does what was asked and nothing unrequested.
 

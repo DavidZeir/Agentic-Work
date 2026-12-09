@@ -33,7 +33,7 @@ In Cases 1 and 2, ask the Director what kind of project this is, with these opti
 
 If the Director chooses a connector, read it in full before continuing: it describes how to configure that type of project, and wherever it differs from the general steps below, the connector takes precedence.
 
-In Cases 3 and 4, identify which connector the project uses, if any (or ask if it is not obvious), and read it in full before continuing, to check local computer requirements, the path for personal linter rules, and connector updates.
+In Cases 3 and 4, identify which connector the project uses, if any (or ask if it is not obvious), and read it in full before continuing, to check local computer requirements and connector updates.
 
 ## 3. Execute According to the Case
 
@@ -63,8 +63,7 @@ In Cases 3 and 4, identify which connector the project uses, if any (or ask if i
 ### Case 3: Freshly Cloned Project on Another Computer
 
 1. If `~/.agentic-work/` exists, record the project in `~/.agentic-work/Projects.md` if it is not listed yet.
-2. If personal linter rules exist in `~/.agentic-work/` and the project's connector specifies where they go, copy them to that folder.
-3. Read `Outside Git.md` if it exists at the project root, and tell the Director which files they need to copy from the other computer and which `Files/` links need to be created (as described in "Shared folders in Files" in `../../Configuration.md`).
+2. Read `Outside Git.md` if it exists at the project root, and tell the Director which files they need to copy from the other computer and which `Files/` links need to be created (as described in "Shared folders in Files" in `../../Configuration.md`).
 
 ### Case 4: Already Connected Project (Bring Up to Date)
 

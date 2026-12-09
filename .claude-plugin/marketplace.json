@@ -1,14 +1,14 @@
 {
 	"name": "agentic-work",
-	"description": "Open method to direct projects and businesses with AI agents using plain text files you own, deterministic checks, and independent review.",
+	"description": "A work method for carrying out projects of any kind (business, software, design, content, and more) with any AI agent. Keep your decisions, rules, and roadmap in your own plain-text files, organize your ideas, execute step by step, and verify every result.",
 	"owner": {
 		"name": "DavidZeir"
 	},
 	"plugins": [
 		{
 			"name": "agentic-work",
-			"version": "1.3.0",
-			"description": "Open method to direct projects and businesses with AI agents using plain text files you own, deterministic checks, and independent review.",
+			"version": "1.4.0",
+			"description": "A work method for carrying out projects of any kind (business, software, design, content, and more) with any AI agent. Keep your decisions, rules, and roadmap in your own plain-text files, organize your ideas, execute step by step, and verify every result.",
 			"author": {
 				"name": "DavidZeir"
 			},

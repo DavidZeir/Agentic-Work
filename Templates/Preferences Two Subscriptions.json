@@ -29,7 +29,6 @@
 		"PlanReviewer": 3,
 		"TestReviewer": 5,
 		"StageReviewer": 3,
-		"GateReviewer": 3,
 		"FinalReviewer": 5,
 		"ReviewAndFix": 5
 	},

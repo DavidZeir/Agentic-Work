@@ -13,7 +13,7 @@ The "Worktrees" subsection is already included in the Agentic Work section of `A
 Neither command requires manual steps. If something fails, each one stops with a message explaining what to do. If the project has subprojects, `npm run setup` is run inside each one included in the worktree.
 
 - **`npm run setup`:** Prepares a worktree, and is never run in the main folder:
-  - **Files copied from the main folder:** Those needed to work that are not in git, because a new worktree only contains tracked files. For example, `USE Scribe/USE Scribe.exe`, which the application needs, and personal linter rules, so the worktree's Verifier uses them too. Never copy secrets or keys.
+  - **Files copied from the main folder:** Those needed to work that are not in git, because a new worktree only contains tracked files. For example, `USE Scribe/USE Scribe.exe`, which the application needs. Never copy secrets or keys.
   - **Files symlinked:** Development secrets, via a symbolic link to the ones in the main folder, so they are never copied. The symlink is created (for example, with `cmd /c mklink`) without administrator privileges when Windows Developer Mode is enabled. If it cannot be created, the command stops and tells the user to enable Developer Mode, instead of copying the files.
   - **Dependencies:** Packages the project downloads, such as `node_modules`, which git does not track: the command that installs them in the worktree (such as `npm ci`) and the folder where it runs.
   - **Database:** The command that creates the local database and loads synthetic test data, never production data. If the application has no database, omit this part.

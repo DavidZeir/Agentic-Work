@@ -7,7 +7,7 @@ The files in this list are needed to work on [[The project name. Filled in by th
 They stay outside git for one of three reasons:
 
 - **Secrets:** They never enter the repository, so they never end up in its history or on every computer or service that clones it.
-- **Personal files:** Such as personal linter rules, which are not imposed on other users of the project, and the `Files/` folder containing the Director's notes and documents.
+- **Computer-local files:** Such as local Claude Code permissions and the `Files/` folder containing the Director's notes and documents.
 - **Heavy files:** Such as a model or a tool. Every version committed to git stays in the history forever, even if deleted later. The repository grows with each one, and cloning, every pull, and the GitHub backup become slower and heavier.
 
 Whenever another file needed for work is kept outside git, add it here.

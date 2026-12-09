@@ -2,7 +2,7 @@
 
 Complements `./Reviewers.md` with software-specific criteria: both are sent together in every prompt to a software reviewer, as described in `./Call Reviewers.md`.
 
-## What to look for as Stage, Gate, Final, or Ad-hoc Reviewer
+## What to look for as Stage, Final, or Ad-hoc Reviewer
 
 - Bugs and regressions in business logic.
 - Whether the code makes sense and whether the business logic is well integrated with the rest of the repository.

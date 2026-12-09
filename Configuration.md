@@ -32,7 +32,7 @@ Once per computer. The default and recommended mode is the **skill package**, fo
   - **Codex/ChatGPT:** `codex plugin marketplace upgrade agentic-work` and then `codex plugin add agentic-work@agentic-work`.
   - **Antigravity/Gemini:** `agy plugin install https://github.com/DavidZeir/Agentic-Work` (or update from Customizations).
   - **Claude:** `/plugin marketplace update agentic-work`, then `claude plugin update agentic-work@agentic-work` in your terminal (or choose **Update now** from `/plugin`) and run `/reload-plugins` or restart the session.
-- **Uninstall:** Disable or uninstall the plugin from each program's manager. If you also want to clean up your local preferences, delete `~/.agentic-work/Preferences.json` (or the entire `~/.agentic-work/` folder if you do not want to keep `Projects.md` or `reglas-personales.mts`). Because package mode never touches your global rules or stores them there, your personal instructions stay intact.
+- **Uninstall:** Disable or uninstall the plugin from each program's manager. If you also want to clean up your local preferences, delete `~/.agentic-work/Preferences.json` (or the entire `~/.agentic-work/` folder if you do not want to keep `Projects.md` or `reglas-estilo.mts`). Because package mode never touches your global rules or stores them there, your personal instructions stay intact.
 
 ### Manual install (step by step)
 

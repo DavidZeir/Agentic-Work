@@ -1,0 +1,16 @@
+<Project>
+
+  <PropertyGroup Condition="'$(UsingMicrosoftNETSdk)' == 'true'"> <!-- Applies only to .NET SDK projects, without touching classic .NET Framework or packaging projects. -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors> <!-- Any compiler or analyzer warning stops the build. -->
+    <AnalysisLevel>latest-recommended</AnalysisLevel> <!-- Recommended .NET quality rules at their latest version. -->
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild> <!-- IDE style rules from .editorconfig are also checked during build, not only in the editor. -->
+  </PropertyGroup>
+
+  <!-- If the project uses a custom C# style rules analyzer, uncomment and point to its DLLs:
+  <ItemGroup Condition="'$(UsingMicrosoftNETSdk)' == 'true'">
+    <Analyzer Include="$(MSBuildThisFileDirectory)Programs\StyleRules\StyleRulesCSharp.dll" />
+    <Analyzer Include="$(MSBuildThisFileDirectory)Programs\StyleRules\StyleRulesCSharp.Fixes.dll" />
+  </ItemGroup>
+  -->
+
+</Project>

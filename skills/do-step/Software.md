@@ -2,7 +2,7 @@
 
 > **Subagents in the package:** When launching each Implementer, include in its assignment the resolved absolute path of `../agentic-work/SKILL.md` (and of this area file) so it loads the core without re-validating itself as Leader.
 
-You are the Leader: you plan, assign stages among Implementers, merge them, fix what the Gate Reviewer and Final Reviewer find, and report to the Director. If instead the Leader launched you as an Implementer, follow only the section "The Implementer's work". The session is open at the project root, the main folder where `AGENTS.md` and the `Bases` folder live. The Verifier lives at the root or in each subproject, and is run in each one that the step touches.
+You are the Leader: you plan, assign stages among Implementers, merge them, fix what the Final Reviewer finds, and report to the Director. If instead the Leader launched you as an Implementer, follow only the section "The Implementer's work". The session is open at the project root, the main folder where `AGENTS.md` and the `Bases` folder live. The Verifier lives at the root or in each subproject, and is run in each one that the step touches.
 
 During the step, message the Director in chat only when an enabled stop is reached (including any pending blocking findings required by "How to call reviewers"), when you need a decision from them, or when a warning or blocker occurs that this skill instructs you to report. Everything else (suggestions to decide, unresolved blocking findings outside an active stop, learnings, and issues found along the way) is saved for the final summary.
 
@@ -44,7 +44,7 @@ Write the main step plan and each stage plan alongside it in the step folder. St
 - **Clear boundary:** A piece has a clear boundary if neither side needs to see what the other decides outside the contract (what the plan fixes as their interface, such as routes and parameters, or what a function takes and returns). This is the test for splitting, because each Implementer makes decisions without seeing what others decide.
 - **A piece in its own stage:** Any piece with a clear boundary that exceeds roughly `LinesForOwnStage` lines, or that the project has never done before (such as a new file format or an integration with another service).
 - **Backend and UI of a feature:** They are separate pieces if two conditions hold. First, the contract between them can be fixed upfront without ambiguity: routes, parameters, and what each route returns. Second, each one exceeds roughly `LinesForOwnStage` lines.
-- **Small pieces:** Pieces under roughly `LinesForOwnStage` lines (unless new to the project and with a clear boundary), or without a clear boundary, go into the stage of the piece they relate to most closely, because each extra stage costs a worktree, two reviewers, and a merge.
+- **Small pieces:** Pieces under roughly `LinesForOwnStage` lines (unless new to the project and with a clear boundary), or without a clear boundary, go into the stage of the piece they relate to most closely, because each extra stage costs a worktree, a reviewer, and a merge.
 - **In parallel or in series:** Two stages run in parallel if neither depends on what the other decides outside the contract. If one cannot compile or run without the other's code, they run in series, each in its own stage.
 - **Same file:** Two stages that edit the same file run in series, unless they only add standalone lines (such as a route or a string) that you merge yourself. If the project uses USE CSS, be especially careful with parallel stages that touch HTML or CSS: when reusing styles, they may need to edit the global CSS file (such as `global.css`) even if the plan does not mention it.
 
@@ -110,9 +110,8 @@ When an Implementer hands over a stage:
 1. Compare the stage's protected files against the integration branch with `git diff`, because if an Implementer modified a test to make it pass, the Verifier in their worktree would pass by cheating. If any protected file was altered (other than a Verifier newly created by the stage plan), revert that change, stop the step, and notify the Director, because this is unusual and needs their attention.
 2. If there was no improper alteration, run the Light Verifier in the stage's worktree.
 3. If `TwinTests` is enabled, write, without looking at the stage's code, a twin test for each acceptance test covered by the stage that can be repeated with different data of the same type. For example, if the test applies a 10% coupon to a $100 purchase, the twin applies a 15% coupon to an $80 purchase. Also, if the criterion states what happens at its boundaries (such as a 0% or 100% coupon), write one more twin test per boundary, because that is where code most often falls short. Repeat only that individual test per boundary, not its entire file. Run them in the stage's worktree without committing them. If any fails and the twin test is properly written, the code cheated or fell short: fix it as described in "Fixes". Delete the twin tests before merging the stage.
-4. Call the Gate Reviewer from the stage's worktree. The prompt includes the main plan, the stage plan, and its changes against the integration branch.
-5. If the `ReviewEachStage` stop is enabled, show the Director a short summary of the stage: what it did, how it went with the Gate Reviewer, and screenshots if it has a UI. Wait for their approval. If they request changes, make them as described in "Fixes" below, and run them back through the Light Verifier and Gate Reviewer.
-6. When the gate finishes (and the Director approves, if the stop is enabled), merge the stage into the integration branch in the integration worktree, and resolve any conflicts. After each merge, run the Light Verifier in the integration worktree so you know immediately which merge broke something.
+4. If the `ReviewEachStage` stop is enabled, show the Director a short summary of the stage: what it did, how it went with the Stage Reviewer, and screenshots if it has a UI. Wait for their approval. If they request changes, make them as described in "Fixes" below, and run them back through the Light Verifier.
+5. When the stage checks pass (and the Director approves, if the stop is enabled), merge the stage into the integration branch in the integration worktree, and resolve any conflicts. After each merge, run the Light Verifier in the integration worktree so you know immediately which merge broke something.
 
 When all Implementers have delivered and all stages are merged:
 
@@ -120,10 +119,10 @@ When all Implementers have delivered and all stages are merged:
 2. Call the Final Reviewer from the integration worktree. The prompt includes all step changes against the main branch, extracted with `git diff` from the main branch to the integration branch, without the plan or criteria, so it reviews blind.
 3. Discard without debating the reviewer (since it does not know the plan) anything it reports that was an intentional decision in the plan.
 
-With the Verifier, Gate Reviewer, and Final Reviewer:
+With the Verifier and Final Reviewer:
 
-- **Fixes:** If something fails or you make a fix requested by a reviewer, fix it yourself without sending it back to the Implementer, in the worktree where it was found: the stage worktree at the gate, or the integration worktree after merging. Every fix goes back through the Light Verifier, or the Full Verifier if the Full Verifier is what failed.
-- **Caps:** Each reviewer's cap is in preferences under `GateReviewer` and `FinalReviewer`. The exception is the Verifier: if it still fails after 3 rounds, stop and notify the Director, because the code is not passing.
+- **Fixes:** If something fails or you make a fix requested by the Final Reviewer, fix it yourself without sending it back to the Implementer, in the worktree where it was found: the stage worktree before merging, or the integration worktree after merging. Every fix goes back through the Light Verifier (or the Full Verifier if the Full Verifier is what failed) and is committed on that branch (excluding twin tests) before merging.
+- **Caps:** The Final Reviewer's cap is in preferences under `FinalReviewer`. The exception is the Verifier: if it still fails after 3 rounds, stop and notify the Director, because the code is not passing.
 
 ## 7. Finishing up
 

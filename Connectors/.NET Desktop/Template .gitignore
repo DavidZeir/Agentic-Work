@@ -1,0 +1,9 @@
+# Base block for .NET projects. Add these lines to the project .gitignore, preserving the blocks from Agentic Work's Template .gitignore.
+[Bb]in/
+[Oo]bj/
+[Tt]est[Rr]esult*/
+publish/
+*.user
+*.suo
+*.rsuser
+*.pubxml

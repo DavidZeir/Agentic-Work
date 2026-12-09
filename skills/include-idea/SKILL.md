@@ -43,7 +43,7 @@ Do not make any changes yet. Reply briefly, including only what applies:
 
 If it is a task, the Director decides its classification based on your proposal. If it is recurring, suggest a frequency when you have grounds for it.
 
-If it is an idea, end your feedback by asking: "Do you want this to be an approved idea or a proposed idea? With what priority?" Ideas saved in `Proposed Ideas.md` or `Approved Ideas.md` carry high, medium, or low priority. The Director can decide right away, change what was suggested, or keep discussing. If they want to keep discussing, refine the idea with them and wait for their decision before writing to the bases. Before recording an idea as approved, resolve contradictions, duplicates, previously discarded items, and core logic gaps with the Director (an approved idea may keep already identified open questions, and a proposed idea may keep the question to revisit).
+If it is an idea, end your feedback by asking: "Do you want this to be an approved idea or a proposed idea to decide later? With what priority?" Ideas saved in `Proposed Ideas.md` or `Approved Ideas.md` carry high, medium, or low priority. The Director can decide right away, change what was suggested, or keep discussing. If they want to keep discussing, refine the idea with them and wait for their decision before writing to the bases. Before recording an idea as approved, resolve contradictions, duplicates, previously discarded items, and core logic gaps with the Director (an approved idea may keep already identified open questions, and a proposed idea may keep the question to revisit).
 
 ## 3. Write
 

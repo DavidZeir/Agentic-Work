@@ -1,0 +1,31 @@
+# Base block for C# projects. Add this section to the project root .editorconfig (after [*]).
+[*.cs]
+indent_style = space
+indent_size = 4
+tab_width = 4
+
+# IDE0007: Use var when the type is apparent from the right-hand side of the assignment.
+csharp_style_var_when_type_is_apparent = true
+dotnet_diagnostic.IDE0007.severity = warning
+
+# IDE0161: File-scoped namespace without a brace block.
+csharp_style_namespace_declarations = file_scoped
+dotnet_diagnostic.IDE0161.severity = warning
+
+# IDE0028, IDE0301, and IDE0305: Modern collection expressions, such as [.. items] instead of items.ToList().
+dotnet_style_prefer_collection_expression = when_types_loosely_match
+dotnet_style_collection_initializer = true
+dotnet_diagnostic.IDE0028.severity = warning
+dotnet_diagnostic.IDE0301.severity = warning
+dotnet_diagnostic.IDE0305.severity = warning
+
+# IDE0040: Types and members explicitly declare accessibility, except interface members.
+dotnet_style_require_accessibility_modifiers = for_non_interface_members
+dotnet_diagnostic.IDE0040.severity = warning
+
+# Rules specific to the test project. Replace MyApp.Tests with your test project name.
+[MyApp.Tests/**.cs]
+# IDE0130: Allows test subfolders (such as heavy/acceptance/) to use their category namespace.
+dotnet_diagnostic.IDE0130.severity = none
+# CA1707: Allows underscores in test names, such as Add_CriticalCases.
+dotnet_diagnostic.CA1707.severity = none

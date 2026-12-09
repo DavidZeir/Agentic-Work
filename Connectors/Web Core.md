@@ -41,9 +41,9 @@ What you need to know for web projects built from Web Core, the TypeScript and C
 - **Basic controls:** `static/css/global.css` includes button, input, link, and focus styles using Web Core's defaults. The first step that touches the UI reworks them into the brand's style, as described in "Controls" in `Design.md`.
 - **General TypeScript linter rules:** The original lives in Web Core at `Programs/reglas-typescript.mts`, and every project built from Web Core keeps an identical copy. When they change, propagate the change to the Web Core projects listed in `~/.agentic-work/Projects.md`.
 
-## Personal rules
+## Style rules
 
-If there are personal linter rules in `~/.agentic-work/reglas-personales.mts`, their copy goes in the project's `Programs/reglas-personales.mts` (as described in `../Common/Verifier.md`), and the root `.gitignore` keeps them out of git wherever they are.
+If the Director has linter style rules in `~/.agentic-work/reglas-estilo.mts`, they are copied to `Programs/reglas-estilo.mts` in the project (as described in `../Common/Verifier.md`) and committed to the repository as part of the project's rules. When publishing a copy for others with `Copy.mjs`, that file is included by default along with the rest of the code in git, so if you do not want to publish it, exclude it in the public copy.
 
 ## Focused tests
 

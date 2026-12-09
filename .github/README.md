@@ -1,6 +1,6 @@
 # Agentic Work
 
-**A work method that keeps your company context in plain text files you own, and helps you capture ideas, organize them, execute them with any AI agent, and verify the results.**
+**A work method for carrying out projects of any kind (business, software, design, content, and more) with any AI agent. Keep your decisions, rules, and roadmap in your own plain-text files, organize your ideas, execute step by step, and verify every result.**
 
 Most people use AI as a chat window where they ask a question and copy the answer, or they pay for a dozen tools that lock in their data and their way of working. Agentic Work takes a different approach: write down how your work gets done in files you own, in plain English, and let agents execute it from start to finish while you set the direction and approve every result.
 
