@@ -9,11 +9,11 @@ Once per computer. The default and recommended mode is the **skill package**, fo
 ### Quick install (recommended)
 
 1. **Run the one-line installer:**
-   - **Windows** (in a PowerShell window opened from the Start menu, without administrator privileges, and never from the built-in terminal of an AI app):
+   - **Windows:** Press the Windows key or click **Start**, type **PowerShell**, and open it normally. Use a regular PowerShell window without administrator privileges. Avoid the terminal inside an AI app. Paste this command and press **Enter**:
      ```powershell
      irm https://raw.githubusercontent.com/DavidZeir/Agentic-Work/main/Install.ps1 | iex
      ```
-   - **macOS and Linux** (in Terminal):
+   - **macOS and Linux:** Open **Terminal**. On macOS, press `Cmd + Space`, type **Terminal**, and press **Enter**. On Linux, press `Ctrl + Alt + T` or find **Terminal** in the app menu. Paste this command and press **Enter**:
      ```bash
      curl -fsSL https://raw.githubusercontent.com/DavidZeir/Agentic-Work/main/Install.sh | bash
      ```
@@ -76,13 +76,11 @@ The English edition (`DavidZeir/Agentic-Work`) is distributed exclusively in **s
 
 ## Starting a project
 
-1. Create a private, empty repository on GitHub: no README, no `.gitignore`, and no license. It is private because the bases and step history live in it. If you ever want to share the code, you publish a clean copy without them in another repository, as explained in `Template .gitignore`.
+1. Create a folder on your computer for the whole project. Give it the project name you want to use in the bases. Keep it outside OneDrive and Dropbox, since syncing a git folder causes problems.
 
-2. On your computer, create the folder where the entire project will live, named after the project, which is the name its bases will use. Do not place it inside OneDrive or Dropbox, because syncing a git folder causes problems.
+2. Open Codex/ChatGPT, Antigravity/Gemini, or Claude in that folder and invoke `/setup-project` (or choose `setup-project` from `/skills` in Codex/ChatGPT). The skill helps you choose between starting on this computer and connecting to a private GitHub repository. It walks you through creating the repository or signing in, copies the method templates, and sets up a connector if your project's technology has one. If you already created a private, empty GitHub repository, you can paste its address right away. Keep it empty of README, `.gitignore`, and license files because the bases are stored in git.
 
-3. Open Codex/ChatGPT, Antigravity/Gemini, or Claude in that folder and invoke `/setup-project` (or choose `setup-project` from `/skills` in Codex/ChatGPT, with the repository URL if it is a new project). The skill detects whether it is a new project, an existing one that does not yet use the workflow, a fresh clone on another computer, or an already connected project whose templates should be updated, checks the computer's prerequisites without installing anything, and guides the setup according to the chosen project type, including its connector if one exists for that technology. If it is the first time on that computer, git will prompt you to sign in to GitHub.
-
-4. When finished, review the summary and tell the AI "Stage the changes" and "Push the changes".
+3. Review the summary and save the first changes. If you connected GitHub, tell the AI "Stage the changes" and "Push the changes". If you started on this computer alone, tell it "Stage the changes" and commit them to create the first version in the project history.
 
 From then on, always open sessions in the project folder. If "The purpose" in `Rationale.md` was left for later, it is the first idea worth including with `/include-idea`.
 

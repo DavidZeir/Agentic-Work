@@ -6,12 +6,12 @@ How decisions in a project's bases are written, numbered, corrected, and changed
 
 Record in `Decisions.md` only what changes a project's bases, whether in an owner document or in `Discarded Ideas.md`. Typos and wording edits are fixed without recording a decision.
 
-Write each entry on a single line. Start with a headline stating what was decided in the present tense as a rule. Omit the approval process, the idea's priority, and the story of how the decision was reached. Add the core reason in a few words if it is not obvious, and end with the arrow `→` pointing to the corresponding document and section, such as `"Section Name" in \`File.md\``.
+Write each entry on one line. Use a short headline in the present tense that states the decision as a rule. Add one short sentence with the reason if it is not obvious, and end with the arrow `→` pointing to the corresponding document and section, such as `"Section Name" in \`File.md\``. Leave out the story of how the decision was reached.
 
 Leave specification details and full discard reasoning in the documents specified by `Ideas Management.md`. If any detail is missing, add it to the appropriate document. That way the Director can scan every decision at a glance and the log that `include-idea` reads in full stays brief.
 
 - **Approved idea or active rule:** Link to the owner document and its section, even while the specification is still in `Approved Ideas.md`. That way the link keeps working once the idea is moved. The specification is stored and moved as described in `Ideas Management.md`.
-- **Discarded idea:** Link to `"Section Name" in \`Discarded Ideas.md\``, leaving only a brief summary of the reason in `Decisions.md` without duplicating the full explanation.
+- **Discarded idea:** State what was discarded in the headline. Give the reason in one short sentence and link to `"Section Name" in \`Discarded Ideas.md\`` for the full explanation.
 
 ## Numbering a decision
 

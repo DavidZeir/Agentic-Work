@@ -16,6 +16,7 @@ When the Director approves an idea, save it in `Approved Ideas.md`. Write the sp
 - Keep the measurements, formulas, and conditions that define the result. Omit the measurements, calculations, and tests that were only used to choose it.
 - Omit what the bases already state, reminders of what stays the same, and observations that do not change the result.
 - If the Director gave a reason for choosing that solution, capture it in one sentence.
+- If implementing the idea requires a temporary note that does not belong in the final document, such as how things worked before or how to migrate them, add it at the end in a blockquote labeled `> **For implementing this idea only:** ...`.
 
 In the `Approved Ideas.md` entry, also note why it can wait and `**Where it will live:**` `"Section Name" in \`File.md\`` (the owner document and section where it will be placed). Include only questions that remained open in the conversation. Approved ideas are part of the design, and the project can function while they wait to be implemented.
 
@@ -33,7 +34,7 @@ If the Director only changes the priority, move the entry to the corresponding s
 
 Moving an idea means transferring it to its owner document:
 
-- In the owner document, replace the reference with the entry's specification, adjusted as needed to fit its place in the document.
+- In the owner document, replace the reference with the entry's specification, adjusted as needed to fit its place in the document. Leave out any `> **For implementing this idea only:** ...` blocks.
 - Other bases documents link to the owner document instead of repeating the specification.
 - Remove the entry from `Approved Ideas.md`.
 - The decision written when the idea was approved stays unchanged in `Decisions.md`, and no new decision is added for the move.

@@ -39,7 +39,11 @@ In Cases 3 and 4, identify which connector the project uses, if any (or ask if i
 
 ### Case 1: New Project
 
-1. Before copying files, settle the git repository with the Director: if they gave the URL of an empty repository (or want to connect it to GitHub right away), verify that it is private (or ask them if you cannot check, because `Bases/` goes into git) and clone it directly into the current folder without creating a nested folder. If they prefer to start without a remote repository for now, initialize a local repository with `git init`.
+1. Before copying files, decide with the Director where the git repository will live. Explain that it is the folder that holds the project and the history of its changes. It can stay on this computer or connect to GitHub for backup and work from other computers. Offer two options:
+   - **On this computer for now:** A good choice for trying the method or starting without a GitHub account or repository. Initialize the folder with `git init`.
+   - **Connected to GitHub from the start:** If the Director has a private, empty GitHub repository or wants to create one, guide them through it. When they give you the address, verify that the repository is private, or ask them if you cannot verify it, and clone it directly into the current folder. If the repository is public, explain that `Bases/` goes into git with the project's decisions and ask the Director to confirm that they want to make it public before continuing.
+
+   **Signing in to GitHub:** The Director signs in from their own PowerShell or Terminal. If git asks for sign-in or authentication fails, stop and show them how to do it. On Windows, they can use `git credential-manager github login`, choose the browser, and authorize GitHub. Have them tell you when they are ready to continue.
 2. Copy from `../../Templates/`:
    - `Bases/` and `Files/`, with those names.
    - `Project Agents.md` as `AGENTS.md`.
@@ -48,22 +52,26 @@ In Cases 3 and 4, identify which connector the project uses, if any (or ask if i
    - `Template .claude/` as `.claude/`.
 3. Put the project name (the current folder's name) in the title of `Bases/Index.md`.
 4. Ask the Director for the project's purpose and write it under "The purpose" in `Bases/Rationale.md`, following `../../Common/Fill Templates.md`. If they are not sure yet, leave it for later.
-5. Ask what name and email should sign commits in this project, and configure them locally in this repository only (`git config user.name` and `git config user.email`).
+5. Set `git config user.name` and `git config user.email` only if missing. Keep any value already configured:
+   - If git already has both values, use them.
+   - If a value is missing and the project uses GitHub, check the username with `git credential-manager github list`. If there are several accounts, ask which one to use. If no account is listed or the credential manager is missing, ask for their GitHub username. Look up their public `id` and `name` at `https://api.github.com/users/<username>`, using the username if the name is missing. Set only the missing values in this repository with `git config user.name "<name>"` or `git config user.email "<id>+<username>@users.noreply.github.com"`.
+   - If a value is missing and the repository is local, ask what name or username to use in the project history. Set the missing values in this repository using `git config user.name "<name>"` or `git config user.email "local+<lowercase-name-without-spaces>@users.noreply.github.com"`.
 6. If `~/.agentic-work/` exists, record this folder's name in `~/.agentic-work/Projects.md` (create it if it does not exist).
 
 ### Case 2: Existing Project Without the Full Workflow
 
-1. **Git repository and privacy:** If the folder is not yet a git repository, ask the Director if they want to initialize it with `git init` (and connect a private remote if they have one) before setting local commit identity. If it already has a remote, verify that it is private (or ask the Director if you cannot check) before adding `Bases/`, because bases go into git and must never be published to a public repository.
+1. **Git repository and privacy:** If the folder is not yet a git repository, follow the explanation, options, and privacy and sign-in rules in step 1 of Case 1 before configuring the local commit identity. For an existing folder, run `git init` and, if connecting to GitHub, link it with `git remote add origin <address>`. If it already has a remote, verify that it is private or ask the Director if you cannot check. For a public remote, follow the same explicit confirmation in Case 1 before adding `Bases/`.
 2. **`Bases/` and `Files/`:** If either folder does not exist, copy it from `../../Templates/`. If it already exists, compare it with its template and copy only missing template files (such as `Bases/Index.md`), keeping intact any files the Director already filled out. If you created `Bases/Index.md`, put the project name in its title.
 3. **`AGENTS.md` and `CLAUDE.md`:** Check each piece separately before adding it. If `AGENTS.md` does not exist, copy `../../Templates/Project Agents.md`. If it already exists and does not yet have the `## Agentic Work` section, prepend it and keep the previous content after the closing divider line (if it already has it, do not duplicate it). If `CLAUDE.md` does not exist, create it with `@AGENTS.md`. If it already exists and does not contain `@AGENTS.md`, prepend that line.
 4. **`.gitignore`, `.ignore`, `.gitattributes`, `.editorconfig`, and `.claude/settings.json`:** If any does not exist, copy it from its template under its real name. If it already exists, add only the missing blocks or rules, keeping the blocks from `Template .gitignore` intact (because `Programs/Share/Copy.mjs` looks them up by exact text). If the project already had text files using CRLF, convert them to LF (and note in the final summary how many were normalized).
-5. Ask for the purpose for `Bases/Rationale.md` (if still empty and they want to fill it now) and, if there is a git repository without local identity configured, for the local git name and email.
+5. Ask for the purpose for `Bases/Rationale.md` if it is still empty and the Director wants to fill it in now. If there is a git repository, follow step 5 of Case 1.
 6. If `~/.agentic-work/` exists, record the project in `~/.agentic-work/Projects.md`.
 
 ### Case 3: Freshly Cloned Project on Another Computer
 
 1. If `~/.agentic-work/` exists, record the project in `~/.agentic-work/Projects.md` if it is not listed yet.
 2. Read `Outside Git.md` if it exists at the project root, and tell the Director which files they need to copy from the other computer and which `Files/` links need to be created (as described in "Shared folders in Files" in `../../Configuration.md`).
+3. If `user.name` or `user.email` is still missing for this repository on this computer, follow step 5 of Case 1.
 
 ### Case 4: Already Connected Project (Bring Up to Date)
 

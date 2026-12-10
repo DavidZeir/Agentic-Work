@@ -1,7 +1,7 @@
 {
 	"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
 	"name": "agentic-work",
-	"version": "1.5.0",
+	"version": "1.6.0",
 	"description": "A work method for carrying out projects of any kind (business, software, design, content, and more) with any AI agent. Keep your decisions, rules, and roadmap in your own plain-text files, organize your ideas, execute step by step, and verify every result.",
 	"author": {
 		"name": "DavidZeir"

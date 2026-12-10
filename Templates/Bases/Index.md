@@ -14,7 +14,7 @@ Then, by topic.
 
 ## By topic
 
-Each topic has a single owning document, and the others link to it instead of repeating it. If another document says something different about that topic, the owning document wins and the other is corrected.
+Each topic has a single owning document, and the others link to it instead of repeating it. If another document says something different about that topic, the owning document wins and the other is corrected. This table is a starting point. Add your project's own documents here for topics such as product, technology, architecture, or operations.
 
 Owning documents specify each part of the project in the present tense ("it is saved", not "it will be saved").
 
