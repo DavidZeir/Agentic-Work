@@ -32,10 +32,21 @@ Give the Director a quick guide to the available commands, with short explanatio
      - `/clean-tests`: Clean up or reorganize accumulated tests.
      - `/explore-brand`, `/explore-logo`, `/explore-web-design`: Explore options for a brand, logo, or web design.
 
-2. **Suggest the next step based on the current project:**
+2. **Include this short glossary**, with one sentence per term.
+
+   - **Director:** You, the one who sets the goal, makes decisions, and approves the work.
+   - **Bases:** Documents that describe what the project is, what has been decided, and what will be done.
+   - **Skill:** Instructions the AI follows to do a task with the method, such as turning an approved idea into a step with `/create-step`.
+   - **Step:** A larger batch of planned work with a clear result and criteria for checking it.
+   - **Change:** A medium-sized task that needs testing, such as fixing a formula.
+   - **Tweak:** A small task you can check by looking at it, such as fixing a typo.
+   - **Acceptance criteria:** Conditions that must be met to mark a step complete.
+   - **Verifier:** A program that automatically checks whether the work follows the project rules and passes its tests, and reports what failed.
+
+3. **Suggest the next step based on the current project:**
    - If the folder has no `Bases/`, tell the Director they can start with `/setup-project`.
    - If `Bases/Pending Steps.md` has a pending step, mention it and suggest `/do-step`.
    - If there are no pending steps but there are ideas in `Bases/Approved Ideas.md` or `Bases/Proposed Ideas.md`, suggest `/create-step` or `/include-idea`.
 
-3. **Invite the Director to ask a question:**
+4. **Invite the Director to ask a question:**
    - End with something like “Ask me about any of these commands if you want more detail or an example.”

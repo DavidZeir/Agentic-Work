@@ -32,6 +32,8 @@ It always runs in one of two modes, so you do not wait for slow tests every time
 - **Light Verifier, `npm run verifier light`:** Runs everything except test type-checking, heavy tests, UI tests, and fixed-bug tests.
 - **Full Verifier, `npm run verifier full`:** Runs everything, including test type-checking, heavy tests, UI tests, and fixed-bug tests. Skills specify when to run it.
 
+**Codex on Windows.** If Playwright finishes the tests but hangs while shutting down the local server, and you confirm that the restricted environment blocks `taskkill`, rerun only the UI tests outside that environment with the required permission.
+
 Tests are organized inside `tests/` into folders by class (`light/`, `heavy/`, and `ui/`, with `acceptance/` inside each), and tests for previously fixed bugs carry the prefix `"Fixed bug:"` in their name, following the criteria in `../skills/clean-tests/SKILL.md`. Non-test files shared across folders, such as `tsconfig.json`, go at the root of `tests/`.
 
 The `light` mode filters by exclusion (excluding the `heavy/` and `ui/` folders and tests whose name starts with `"Fixed bug:"`), with no manual list to maintain: that way any test outside the excluded folders still runs, and a fixed-bug test can live in any of the three folders because the folder indicates execution cost or environment while the prefix indicates why the test exists.
