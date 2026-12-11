@@ -84,3 +84,4 @@ In Cases 3 and 4, identify which connector the project uses, if any (or ask if i
 1. If the project has `Bases`, check its references as described in "Check references" in `../../Common/Bases Management.md`.
 2. Summarize in a few lines which case was detected, what was created or updated, and which requirements or manual steps remain pending (if any).
 3. If in Cases 1 or 2 the Director chose **General project**, ask whether they want to create a subproject right now, such as a website or an app, since most projects end up having at least a website. Tell them they can also leave it for later when the project needs it. If they say yes, continue immediately with `../setup-subproject/SKILL.md`: their reply counts as invoking it.
+4. End with a one-line reminder that the Director can use the `help` skill whenever they are unsure what to do or which skill to use.

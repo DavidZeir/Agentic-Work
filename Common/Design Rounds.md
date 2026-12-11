@@ -44,6 +44,7 @@ Before the first round, find a distinct reference for each option from the sourc
 - **[SiteInspire](https://www.siteinspire.com/) and [One Page Love](https://onepagelove.com/):** How websites in an industry look, by subject, genre, color, and font, to see the visual language that audience speaks.
 - **[The Component Gallery](https://component.gallery/):** For voice and tone, because it flags which design systems document theirs.
 - **[Identity Designed](https://identitydesigned.com/) and [Typewolf](https://www.typewolf.com/):** Archives of identity case studies and font pairings (stopped updating in 2024 and 2025).
+- **[UI/UX Pro Max font pairings](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/src/ui-ux-pro-max/data/typography.csv):** Google Fonts pairings for headings and body text, grouped by character.
 - **[Color Hunt](https://colorhunt.co/):** Color moods without brand context. Check contrast.
 - **[Cosmos](https://www.cosmos.so/explore):** Standalone imagery without a brief or clear author, for mood and character when the project does not fit a standard industry (such as rebellious or political themes).
 - **[3dicons](https://3dicons.co):** CC0-licensed 3D icons that can be used directly.
