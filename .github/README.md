@@ -2,6 +2,8 @@
 
 **A work method for carrying out projects of any kind (business, software, design, content, and more) with any AI agent. Keep your decisions, rules, and roadmap in your own plain-text files, organize your ideas, execute step by step, and verify every result.**
 
+You can use Agentic Work for a personal project or to organize your own work on a team, whatever your role. A small business can also use it to manage all its operations as a single project. As AI makes many tasks cheaper to carry out, the key is deciding **what to do, why to do it, and how to tell whether it was done well**.
+
 Most people use AI as a chat window where they ask a question and copy the answer, or they pay for a dozen tools that lock in their data and their way of working. Agentic Work takes a different approach: write down how your work gets done in files you own, in plain English, and let agents execute it from start to finish while you set the direction and approve every result.
 
 The method is open and comes ready for **Codex/ChatGPT**, **Antigravity/Gemini**, and **Claude**, starting with a subscription of around $20 a month, with no custom servers or separate fees per area. It does not lock you into any provider: if a better model or tool comes out tomorrow, you switch tools and keep your bases, your processes, and everything you have learned.
@@ -13,14 +15,14 @@ The method is open and comes ready for **Codex/ChatGPT**, **Antigravity/Gemini**
 Imagine you want to add a search bar to your online store:
 
 1. **You define what you want to achieve:** You write down which products it should find and what rules apply. That decision is saved in your project's bases (plain `.md` documents), so no future change can contradict it without your permission.
-2. **Agents plan and execute:** An agent builds the step-by-step plan, waits for your approval, and builds the solution.
+2. **Agents plan and execute.** They prepare a plan, and you decide whether they should wait for your approval before carrying it out.
 3. **A program verifies without AI:** Tests run automatically and verify that searching for "coffee" returns the expected products, deterministically and without spending tokens.
 4. **Another agent reviews with fresh eyes:** It reviews the result against your bases before it reaches you. With two subscriptions, an AI from a different company can handle that review.
 5. **You have the final word:** You review the final result and decide when to publish it.
 
 ## What makes it different
 
-- **Bases that protect every decision:** They are not loose documentation that nobody reads again, but the center of the method. What you approve is recorded, and agents work and review against those bases, so no future change undoes what you already decided. For example, once you define your brand and design in the bases, every page or graphic asset you ask for later comes out with the same look and feel, without repeating the rules or risking each session inventing something different.
+- **Bases that protect every decision.** Agents check the work against what you approved. For example, once you define your brand and design in the bases, agents can spot when a new page uses colors or fonts that depart from what you agreed on. You don't have to repeat the rules in every session.
 - **No starting from scratch every session:** The plan, pending work, completed work, and decisions live in your project. You can close today, come back in a week, or switch AI tools and pick up right where you left off.
 - **Your own programs for what does not need AI:** Beyond running tests without spending tokens, you can keep your own programs to run parts of your business, such as generating quotes, reconciling numbers, sorting data, or processing files. AI stays focused on what requires judgment and on building or improving those programs.
 - **Real control without bureaucracy:** You decide where agents pause to wait for you, and the method scales to the size of the work: full steps for big work, targeted changes for medium work, and quick tweaks for small edits. Nothing is published, sent, or pushed without your approval.

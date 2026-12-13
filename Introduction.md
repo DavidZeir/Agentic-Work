@@ -2,6 +2,8 @@
 
 The future of work is a method that anyone can install, run, and improve.
 
+In Agentic Work, you are the **Director** of your agents when you set the goal, decide what to delegate to them, and review the result.
+
 Today, for every task there is a new company promising to handle it with AI: one for customer support, another for accounting, another for advertising, another for sales, another for code. Each comes with its own subscription, servers, limits, and way of doing things. In the end, a business pays for a dozen subscriptions that do not talk to each other, scatters its data across a dozen places, and lets a dozen companies decide how to run work that does not belong to them.
 
 And there is something more expensive than the fee: the know-how of each business, what makes it distinct, ends up trapped inside someone else's product. If that company raises prices, changes the product, or shuts down, that know-how goes with it. The same thing happened with ERPs and CRMs: businesses ended up adapting their work to the software, and leaving was so expensive that nobody left.
@@ -14,7 +16,7 @@ Inside this method, AI stops being a chat window where you ask a question and co
 
 Agentic Work is not a loose collection of skills or prompts, but a complete method with objective checks and Director control:
 
-- **Bases:** Each project's documents stating what the project already is, what will be done, and why. They are its source of truth, and nothing enters them without the Director's approval.
+- **Bases:** Each project's documents stating what the project already is, what will be done, and why. Together with the work, the bases are the project's source of truth. Nothing goes into the bases without the Director's approval.
 - **A step-by-step plan:** Each step has its own criteria to be considered done.
 - **Agents that do the work:** They plan, execute, and fix each step.
 - **Your own programs:** They handle without AI what does not require judgment, deterministically and without spending AI: checking that the work meets requirements, such as passing code tests, running calculations, sorting data, or processing files. Agents run them when needed, and AI stays focused on what truly calls for judgment.
@@ -66,7 +68,7 @@ That is why it started in software, where it is already proven on real projects.
 
 Agentic Work is organized into three pieces:
 
-- **Documents:** `.md` files with the rules, process explanations, and each project's bases, which are its source of truth. Every idea enters the bases with the Director's approval (`Processes/Include Idea.md`), `Pending Steps.md` indicates what is next, and `Completed Steps.md` preserves finished steps along with their acceptance criteria.
+- **Documents:** `.md` files with the rules, process explanations, and each project's bases. Every idea enters the bases with the Director's approval (`Processes/Include Idea.md`), `Pending Steps.md` indicates what is next, and `Completed Steps.md` preserves finished steps along with their acceptance criteria.
 - **Skills:** Programs written in plain English that the AI executes, such as `/include-idea`. They live in `skills/`.
 - **Programs:** Code that handles without AI what does not require judgment, such as the Verifier, which checks each project's work. Those shared across all projects live in `Programs/`. In any area, custom scripts, libraries, or MCP servers that do the job of a small program work just as well, and a process can start as a program, for example in TypeScript or JavaScript, that provides the skeleton and calls AI only for the parts that require judgment.
 
@@ -119,7 +121,7 @@ Each place is read by someone different:
 Agentic Work is designed to grow on the same foundation (know-how written in files you own, deterministic checks without AI, and independent review), gradually addressing its current limits:
 
 - **More areas beyond software (in progress):** The full workflow is mature in software and already includes skills for brand, logo, and web design exploration in rounds. The next step is bringing the same pattern of bases, deterministic verifier, and independent reviewer to analytics with certified metrics, graphic assets, and operational business programs.
-- **Team collaboration and real-time work (without letting go of git):** From folder-level permissions and GitHub pull requests for small teams, to a lightweight, open, self-hostable live coordination service (starting on Cloudflare with Durable Objects and later opening deployment options on other infrastructure) for companies with non-technical areas, always keeping git as the backup and source of truth.
+- **Team collaboration and real-time work (without letting go of git):** From folder-level permissions and GitHub pull requests for small teams, to a lightweight, open, self-hostable live coordination service (starting on Cloudflare with Durable Objects and later opening deployment options on other infrastructure) for companies with non-technical areas, with git tracking the history of changes to the bases and the work.
 - **Continuous evidence-based pruning:** Periodically auditing `Metrics.csv` and saved reviews to simplify or disable review gates that stop paying off as models improve, avoiding getting stuck in unnecessary ceremony.
 
 ## License

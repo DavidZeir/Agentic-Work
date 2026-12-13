@@ -13,7 +13,7 @@
 			"luna": "gpt-6-luna",
 			"terra": "gpt-6.1-terra",
 			"sol": "gpt-6.2-sol",
-			"astra": "gpt-6.2-astra"
+			"astra": "gpt-6.3-astra"
 		},
 		"Razonamientos": ["low", "medium", "high", "xhigh", "max"]
 	},

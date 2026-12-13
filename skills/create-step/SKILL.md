@@ -59,5 +59,6 @@ Anything the Director no longer wants does not return to its list: an idea is di
 
 ## 6. Close
 
-1. Check the bases' references as described in "Check references" in `../../Common/Bases Management.md`.
-2. Summarize in a few lines which steps are now in the queue, in what order, which ideas and tasks each one combines, and in which files.
+1. Compare each original approved idea with what you wrote in its owner document and in `Pending Steps.md`. Make sure you preserved everything the Director approved, that the acceptance criteria cover each step's share of the work, and that any parts still waiting for a turn remain in `Approved Ideas.md`. Restore any missing information.
+2. Check the bases' references as described in "Check references" in `../../Common/Bases Management.md`.
+3. Summarize in a few lines which steps are now in the queue, in what order, which ideas and tasks each one combines, and in which files.
