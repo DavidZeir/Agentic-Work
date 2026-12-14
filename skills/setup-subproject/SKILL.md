@@ -34,9 +34,10 @@ Each subproject gets a letter in the order it is created: A for the first, B for
 ### Cases 1 and 2: Create the Folder, Organize Existing Material, and Connect
 
 1. **Ask for what is missing (one thing at a time):**
-   - **The path:** Inside `Bases`, such as `BrandY/ProductZ`. If the subproject already has a subfolder, use its path.
+   - **Technology for code subprojects:** If the Director has not chosen one yet, show the relevant options from `../../Connectors/Index.md`. If the technology has a connector, read it before choosing the path.
+   - **The path:** Inside `Bases`, such as `BrandY/ProductZ`. Keep the path of an existing subproject. For a new one, use the path the Director specified or the one the connector suggests. Ask only if neither provides a path.
    - **The rationale:** The sections of its `Rationale.md`, listed in the next item.
-   - **A folder at the root:** Whether the subproject needs one for its work, such as HTML designs or code. If it does not have code, do not list it in the "Subprojects" section of the project's `AGENTS.md` (that section is only for code subprojects) and do not move anything from it. If it has code, its `AGENTS.md` and Verifier are set up like a new project: its `AGENTS.md` as described in that section, and its Verifier in its first step with code, as described in `../../Common/Verifier.md`.
+   - **A folder at the root:** Whether the subproject needs one for its work, such as HTML designs or code. If it has no code, leave it out of the "Subprojects" section of the project's `AGENTS.md` and leave that section intact.
 2. **Create `Bases/[path]/` with three documents:**
    - **`Index.md`:** Its index. States what the subproject is and its letter (used to number its decisions and steps), links to the Glossary, and has its "By topic" table, like the project's `Index.md`.
    - **`Rationale.md`:** With these sections:
@@ -58,7 +59,9 @@ Each subproject gets a letter in the order it is created: A for the first, B for
 
    This also applies to documents created later, the first time they are needed.
 
-   If the Director wants a folder at the root, create it with the same path as its folder in `Bases`, such as `BrandY/ProductZ/`.
+   If the subproject needs a folder at the root, create it with the same path as its folder in `Bases`, such as `BrandY/ProductZ/`.
+
+   For a code subproject, follow the connector's setup instructions first, if it has one. Then follow the "Subprojects" section of the project's `AGENTS.md`. If the connector already created an `AGENTS.md` in the subproject, keep its instructions when completing it. In the first step with code, complete any missing parts of the Verifier as described in `../../Common/Verifier.md`.
 3. **Organize existing material (Case 2 only):** If the bases already had material about the subproject, scattered across other documents or in a subfolder without subproject structure, distribute it into the subproject's documents without losing anything, and remove it from where it was:
    - **What currently holds:** Into an owner document of the subproject, written in present tense.
    - **Decisions:** Any that already have a number in a `Decisions.md` stay there with their number, because they are history and other documents may cite them. Only update where they point if their owner document moves into the subproject's folder. If a parent document shares the same name, such as `Rationale.md`, the arrow uses a relative link with the section, such as `→ [Rationale](BrandY/ProductZ/Rationale.md#the-purpose)`, because the name alone would point to the parent one. Decisions that were loose in other documents without a number move to the subproject's `Decisions.md` with its lettered numbers, each pointing to the section of its owner document.

@@ -4,14 +4,16 @@ What you need to know for web projects built from Web Core, the TypeScript and C
 
 ## How a project starts
 
-- **With the Core generator:** The project is created with `Programs/crear-proyecto.mts` from public Web Core, the clone of `github.com/DavidZeir/Web-Core`, which holds what was copied from Web Core using `Programs/Share/Copy.mjs`. In the private copy of Web Core, the one that holds its bases, the generator halts without creating anything. If there is no clone of public Web Core on the computer, clone it first into any folder. The comment at the top of that file explains how to run it and what values it asks for. Ask the Director for any values you do not know.
-- **Before cloning:** The generator only writes into an empty folder, so run it before cloning the repository. Since you can no longer clone into it afterward, connect it to the empty GitHub repository with `git init` and `git remote add origin [repository URL]`.
-- **What comes next:** At the end, the generator lists what still needs to be done by hand. Complete the rest of the setup following Case 2 ("Existing project without the full workflow") of `../skills/setup-project/SKILL.md`, because the Web Core copy already brings its own `AGENTS.md`, `CLAUDE.md`, and `.gitignore`.
-- **The brand:** Because Web Core does not know the bases, when copying them declare its design document in `Programs/reglas-diseno-proyecto.mts` with `export const DocumentoDeDiseño = "Bases/Design.md";`. From then on, the design rule compares automatically as soon as that document has values. Its names match `static/css/global.css` one to one. That document's template comes with the same default values as `static/css/global.css`, so if one changes, the other changes.
+Treat the website as a subproject even if it is the only thing you plan to build. Use `Web/` for the site and `Bases/Web/` for its documents unless the Director specifies another path. Keep the Git repository and the project bases at the project root.
+
+- **From `/setup-project`:** If the Director chose Web Core, set up the root as a general project. At the end, go straight to `../skills/setup-subproject/SKILL.md` with the path and technology already selected.
+- **From `/setup-subproject`:** If the site already exists, preserve its files and services. For a new site, follow `Crear un sitio.md` in the [public Web Core repository](https://github.com/DavidZeir/Web-Core). If you need to clone it, do so outside the destination folder. Pass the absolute path of the site folder within the current project to `Programas/crear-proyecto.mts`. Only the site folder needs to be empty. The generator puts `AGENTS.md`, `CLAUDE.md`, and `.gitignore` there.
+- **Commands:** Run site commands from the website folder and worker commands from the worker folder.
+- **Brand:** In `Web/Programas/reglas-diseno-proyecto.mts`, declare `export const DocumentoDeDiseño = "../Bases/Design.md";`. The path is relative to the site folder. As you fill in the tables, the rule compares each value with the variable of the same name in `static/css/global.css`.
 
 ## On each computer
 
-- **Cloudflare login:** Sign in once per computer with `npx wrangler login`, from the worker folder of any of these projects. Without it, anything using remote resources, such as Cloudflare AI, fails because it never runs locally.
+- **Cloudflare login:** Check your session with `cf auth whoami`. If you are not signed in, run `cf auth login`. After installing dependencies, use `npx cf` from the worker folder to run the version installed in the project.
 - **Playwright browsers:** The Director installs them from a non-administrator PowerShell window with `cd [worker folder]` followed by `npx playwright install chromium firefox webkit`. Re-download them whenever the Playwright version changes.
 
 ## What the project already includes

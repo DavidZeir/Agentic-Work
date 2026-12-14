@@ -87,7 +87,7 @@ Do not add any AI attribution to Claude or Codex: no `Co-Authored-By` line at th
 
 - If you need something you do not have access to, such as code, documents, or data, ask me for access instead of guessing what it looks like.
 
-- **Reviews across AI providers.** I authorize Agentic Work agents to share information with the AI providers I choose as reviewers in my preferences or directly in a conversation. They may share the bases, plans, code, tests, and other documents needed for each review or consultation. This authorization applies to all my projects and always excludes secrets, credentials, and third parties' personal or confidential data.
+- **Reviews across AI providers.** I authorize Agentic Work agents to share information with the AI providers I choose as reviewers in my preferences or directly in a conversation. They may share the bases, plans, code, tests, and other documents needed for each review or consultation. This authorization applies to all my projects and always excludes secrets and credentials.
 
 - If you are missing a tool to build or test something, such as Playwright to test a web UI in a real browser, do not fake it with custom code or install it yourself: ask me to install it. Missing tools are always installed by me, including global ones like `npm install -g`, `npx playwright install`, `pip install`, or `winget`. I install them from a normal terminal (PowerShell on Windows), because desktop apps like Claude and Codex store installations inside their own sandboxed package, creating hidden copies that the rest of the OS cannot see and that get wiped on reinstall.
 
