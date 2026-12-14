@@ -80,7 +80,7 @@ The English edition (`DavidZeir/Agentic-Work`) is distributed exclusively in **s
 
 2. Open Codex/ChatGPT, Antigravity/Gemini, or Claude in that folder and invoke `/setup-project` (or choose `setup-project` from `/skills` in Codex/ChatGPT). The skill helps you choose between starting on this computer and connecting to a private GitHub repository. It walks you through creating the repository or signing in, copies the method templates, and sets up a connector if your project's technology has one. If you already created a private, empty GitHub repository, you can paste its address right away. Keep it empty of README, `.gitignore`, and license files because the bases are stored in git.
 
-3. Review the summary and save the first changes. If you connected GitHub, tell the AI "Stage the changes" and "Push the changes". If you started on this computer alone, tell it "Stage the changes" and commit them to create the first version in the project history.
+3. In a new project, the initial setup is already committed on your computer. Review the summary and, if you have more changes to save, tell the AI "Stage the changes". If you connected GitHub, tell it "Push the changes" when you are ready. If you work only on this computer, commit the changes you staged.
 
 From then on, always open sessions in the project folder. If "The purpose" in `Rationale.md` was left for later, it is the first idea worth including with `/include-idea`.
 

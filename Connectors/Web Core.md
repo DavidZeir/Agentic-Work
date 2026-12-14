@@ -6,15 +6,13 @@ What you need to know for web projects built from Web Core, the TypeScript and C
 
 Treat the website as a subproject even if it is the only thing you plan to build. Use `Web/` for the site and `Bases/Web/` for its documents unless the Director specifies another path. Keep the Git repository and the project bases at the project root.
 
-- **From `/setup-project`:** If the Director chose Web Core, set up the root as a general project. At the end, go straight to `../skills/setup-subproject/SKILL.md` with the path and technology already selected.
-- **From `/setup-subproject`:** If the site already exists, preserve its files and services. For a new site, follow `Crear un sitio.md` in the [public Web Core repository](https://github.com/DavidZeir/Web-Core). If you need to clone it, do so outside the destination folder. Pass the absolute path of the site folder within the current project to `Programas/crear-proyecto.mts`. Only the site folder needs to be empty. The generator puts `AGENTS.md`, `CLAUDE.md`, and `.gitignore` there.
-- **Commands:** Run site commands from the website folder and worker commands from the worker folder.
+- **From `/setup-project`:** If the Director chose Web Core in Case 1 or 2, set up the root as a general project. At the end, go straight to `../skills/setup-subproject/SKILL.md` with the path and technology already selected.
+- **From `/setup-subproject`:** For a new site, follow the [Web Core guide](https://raw.githubusercontent.com/DavidZeir/Web-Core/main/Crear%20un%20sitio.md) in the selected folder. Apply customizations after the initial Web Core commit and leave them unstaged along with your changes to the bases. If the site already exists, preserve its files and services.
 - **Brand:** In `Web/Programas/reglas-diseno-proyecto.mts`, declare `export const DocumentoDeDiseño = "../Bases/Design.md";`. The path is relative to the site folder. As you fill in the tables, the rule compares each value with the variable of the same name in `static/css/global.css`.
 
 ## On each computer
 
-- **Cloudflare login:** Check your session with `cf auth whoami`. If you are not signed in, run `cf auth login`. After installing dependencies, use `npx cf` from the worker folder to run the version installed in the project.
-- **Playwright browsers:** The Director installs them from a non-administrator PowerShell window with `cd [worker folder]` followed by `npx playwright install chromium firefox webkit`. Re-download them whenever the Playwright version changes.
+When setting up a freshly cloned project with `/setup-project`, follow the instructions in "Preparar un sitio existente en otro computador" in `Crear un sitio.md` from the site folder.
 
 ## What the project already includes
 
@@ -45,7 +43,7 @@ Treat the website as a subproject even if it is the only thing you plan to build
 
 ## Style rules
 
-If the Director has linter style rules in `~/.agentic-work/reglas-estilo.mts`, they are copied to `Programs/reglas-estilo.mts` in the project (as described in `../Common/Verifier.md`) and committed to the repository as part of the project's rules. When publishing a copy for others with `Copy.mjs`, that file is included by default along with the rest of the code in git, so if you do not want to publish it, exclude it in the public copy.
+When creating a site, if `~/.agentic-work/reglas-estilo.mts` exists, copy it to `Programas/reglas-estilo.mts` in the site folder without asking. `Copy.mjs` includes it in the public copy unless you exclude it.
 
 ## Focused tests
 
